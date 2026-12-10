@@ -1,0 +1,2575 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage[unicode,hidelinks]{hyperref}
+\newfontfamily\PenNameFont[Path=./]{PreprintPenName-Regular.ttf}
+\DeclareRobustCommand{\PenName}{\texorpdfstring{{\normalfont\PenNameFont 薪王}}{薪王}}
+\hypersetup{pdfauthor={薪王},pdftitle={Tagged hard-sphere trajectories on regular Boltzmann intervals and at high dimension}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\title[Tagged hard-sphere trajectories]{Tagged hard-sphere trajectories on regular Boltzmann intervals and at high dimension}
+\author{\PenName}
+\subjclass[2020]{82C40, 60K35, 60F17, 35Q20}
+\keywords{hard spheres, Boltzmann--Grad limit, tagged particles,
+propagation of chaos, Ornstein--Uhlenbeck process, velocity autocorrelation}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\mathbb P}
+
+\begin{document}
+\begin{abstract}
+We prove a path-space Boltzmann--Grad limit for tagged hard spheres
+in a spatially inhomogeneous gas. On every compact regular
+Boltzmann interval, the joint phase trajectories of up to
+logarithmically many tags converge in total variation to independent
+linear Boltzmann processes in the evolving nonlinear bath. Velocity
+records can be carried through the long-time collision expansion
+because the contact displacement shifts only the partner subtree.
+For periodic equilibrium in a joint large-particle and large-dimension
+regime, we establish a dimension-explicit approximation of full
+tagged histories, also at fixed total momentum and energy. The
+velocity and energy coordinates converge jointly to independent
+Ornstein--Uhlenbeck processes. The collision count has a Gaussian
+limit coupled to integrated energy. A uniform velocity spectral gap
+yields first inverse-dimension corrections to the velocity
+autocorrelation and the Green--Kubo integral.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Tagging fixes a physical label while its collision partners change.
+A one-time Boltzmann--Grad limit describes the particle distribution
+at a prescribed time. A path limit additionally gives joint
+observations of the same tag across times, including its first
+collision, the time to a given collision count, and the separation
+between two positions along its path.
+
+We first consider a hard-sphere gas in \(\R^d\) with
+spatially inhomogeneous initial density and grand canonical
+particle count. The available time interval is determined by the
+regularity and Gaussian velocity bounds of the nonlinear
+Boltzmann solution. Theorem~\ref{thm:path} compares full
+phase-space trajectories in total variation on that interval.
+Its estimate is uniform over the number of observation times
+and over up to \(\lfloor|\log\eps|\rfloor\) tracked labels, where
+\(\eps\) is the diameter. The limiting processes are independent,
+with streaming and scattering in the time-dependent bath \(f_t\).
+Corollaries~\ref{cor:empirical} and \ref{cor:acf} give the
+empirical path law and uniform two-time velocity moments.
+Section~\ref{neqextra:section} identifies the corresponding
+forward and reversed collision laws.
+
+For the first part, we use the long-time collision-molecule
+estimates of Deng, Hani, and Ma \cite{DHM}. Their one-time theorem
+identifies the background \(f_t\). In the marked expansion
+developed here, a particle line carries its velocity at each
+requested time. Recovering positions from the final position and
+the velocity integral allows the proof to use a single shift at
+each contact. The shift affects the partner subtree, so its
+spatial derivative is a derivative of the scalar bath. The
+truncation error is estimated by the mass of trajectories with an
+exceptional slab. This gives a common error bound for all finite
+observation schedules. The short-time path expansion of
+Bodineau, Gallagher, Saint-Raymond, and Simonella \cite{BGSSFluct}
+provides the local non-equilibrium comparison in the literature.
+
+The second part concerns the stationary equal-mass gas on the
+unit torus in dimension \(V\). Here \(N\) is fixed for each
+system and the estimates retain their dimension dependence as
+\(N,V\to\infty\). Theorem~\ref{main:paths} compares the joint
+velocity paths of a fixed number of microscopic tags with their
+kinetic laws, both for canonical equilibrium and for the exact
+momentum--energy shell. In this regime the projected velocity
+and energy fluctuations have a diffusion limit.
+Theorem~\ref{newclock:limit} gives the additional collision-clock
+fluctuation and its coupling to the energy.
+Theorems~\ref{main:acf} and \ref{diff:main} identify corrections
+to the correlation and its integral. The fixed-dimensional
+non-equilibrium result and the joint high-dimensional result
+use their respective initial ensembles and scalings, stated in
+Sections~\ref{neq:setup} and \ref{sec:setting}.
+
+The final section gives a response formula for the spatially
+inhomogeneous initial Maxwellian. The exact momentum and energy
+scores determine the finite-rank projection of the microscopic
+fluctuations on these quantities. Their limiting response follows
+from Galilean covariance and time rescaling of the elastic flow.
+
+\section{Non-equilibrium path laws}\label{neq:setup}
+
+Fix \(d\geq2\) and \(T>0\), and put \(\mu=\eps^{-(d-1)}\).
+On the \(N\)-particle component the initial density is
+\begin{equation}\label{eq:ensemble}
+ \frac{\mu^N}{N!\mathcal Z_\eps}
+ \mathbf 1_{\{|x_i-x_j|>\eps,\ i\ne j\}}\prod_{i=1}^N f_0(x_i,v_i).
+\end{equation}
+Here \(f_0\) is nonnegative of integral one, and the normalizing
+constant sums the integrals over \(N\geq0\). All particles interact
+by the elastic hard-sphere rule with diameter \(\eps\).
+For \(a>0\), let \(W_a\) be the spatially summed Gaussian norm
+\[
+ \|h\|_{W_a}=\sum_{j\in\mathbb Z^d}
+  \sup_{x\in j+[-1/2,1/2]^d,\,v\in\R^d} e^{a|v|^2}|h(x,v)|.
+\]
+Assume that \(f_0,\nabla_xf_0\) have finite \(W_{2\beta}\) norm for
+some \(\beta>0\). Assume that the classical hard-sphere Boltzmann
+solution \(f_t\) exists through \(T\), conserves mass and energy,
+and satisfies
+\[
+ \sup_{0\leq t\leq T}\|e^{2\beta |v|^2} f_t\|_\infty<\infty .
+\]
+These are the regularity and Gaussian conditions used by
+Deng, Hani, and Ma \cite{DHM}, with the spatial sum formulated
+using cubes. In particular their spatial estimate (1.29), with
+this convention, gives a uniform \(W_\beta\) bound on \(f_t\)
+and \(\nabla_x f_t\). The proof of their Proposition A.1 uses
+covering and translation estimates for the spatial cells, which
+hold for these cubes.
+
+For a hard-sphere history write \(\gamma_i=(X_i,V_i)\), taking
+velocities right continuous. Define the finite factorial measure on
+\(\mathcal D_T^r\), where
+\(\mathcal D_T=D([0,T];\R^{2d})\), by
+\[
+ \mathcal P_{\eps,r}=\mu^{-r}\E
+ \sum_{i_1,\ldots,i_r\text{ distinct}}
+           \delta_{(\gamma_{i_1},\ldots,\gamma_{i_r})}.
+\]
+Let \(\mathcal P_f\) be the law of the time-inhomogeneous tagged
+process starting at \(f_0\), with generator
+\begin{equation}\label{eq:generator}
+ \begin{aligned}
+ \mathcal L_t\varphi(x,v)
+ &=v\cdot\nabla_x\varphi(x,v)
+ +\int_{\R^d}\int_{\mathbb S^{d-1}}[(v-w)\cdot\omega]_+
+  f_t(x,w)\,[\varphi(x,v')-\varphi(x,v)]\,d\omega\,dw,\\
+ &\hspace{12em} v'=v-((v-w)\cdot\omega)\omega.
+ \end{aligned}
+\end{equation}
+The collision convention is the one in \cite[Eq.~(1.13)]{DHM}.
+For signed finite measures the total variation norm is the
+supremum over tests of absolute value at most one.
+
+\begin{theorem}\label{thm:path}
+There are \(C,c>0\) such that, for all sufficiently small
+\(\eps\) and all \(1\leq r\leq\lfloor|\log\eps|\rfloor\),
+\begin{equation}\label{eq:main}
+ \|\mathcal P_{\eps,r}-\mathcal P_f^{\otimes r}\|_{\TV}
+ \leq C\eps^c.
+\end{equation}
+The same assertion holds for the probability law obtained by
+conditioning on \(N\geq r\) and choosing \(r\) distinct labels
+uniformly. The constants may depend on \(d,T\) and the bounds
+in the hypotheses.
+\end{theorem}
+
+The local convergence of path observables is part of the short-time
+trajectory expansion of Bodineau, Gallagher, Saint-Raymond, and
+Simonella \cite[\S14 and \S19]{BGSSFluct}. Here the estimate extends
+over the interval of the regular Boltzmann solution in the
+whole-space setting of \cite{DHM}. The exponents below are at fixed
+dimension.
+
+\section{Velocity records}\label{sec:records}
+
+Choose an arbitrary finite set \(S\subset[0,T]\) of observation
+times. The mark at \(t\) records velocities at \(S\cap[0,t]\),
+in their time order. The mark space is a finite product of
+\(\R^d\), with a singleton for an empty record. At a time in \(S\)
+the new velocity is appended to the mark for every particle.
+At a collision take the velocity just after the collision if the
+times coincide. The same schedule for every particle preserves
+label symmetry. Let \(G_t(z;d\xi)\) be the density in the phase
+coordinate of the kinetic law together with its record. Write
+\(\mathcal F^S_s(t)\) for the analogous microscopic factorial kernel.
+Mark kernels are integrated on Borel sets, so their use requires
+neither a density in \(\xi\) nor strong measurability in the
+total variation norm. A countable generating algebra of the
+record space suffices to define the norm of a signed kernel.
+For a kernel \(U\), \(W_a(U)\) means \(W_a\) applied to its
+pointwise total variation. We also use the integrated norm
+\[
+ \|U\|_{1,\TV}=\int\|U(z;\cdot)\|_{\TV}\,dz .
+\]
+
+The kernel \(G_t\) is positive and its mass density is \(f_t\).
+Indeed, the Gaussian bath bounds the rate of \eqref{eq:generator}
+by \(C(1+|v|)\). Its collision part on \(1+|v|^2\) is at most
+\(C(1+|v|^2)\), since \(|v'|^2-|v|^2\le |w|^2\). Stopping in
+velocity balls and applying the expectation estimate by Gronwall
+gives nonexplosion. The positive gain series with exact loss
+survival is the minimal solution of the linear equation in
+the bath \(f_t\). Its unmarked marginal is bounded by \(f_t\),
+which solves that equation. Both have mass one, hence coincide.
+In particular \(W_a(G_t)=\|f_t\|_{W_a}\).
+Writing \(A_{t,s}\) for free transport with the constant
+velocity appended at every observation in \((s,t]\), the
+marked signed Duhamel formula uses \(A_{t,s}\) in place
+of free transport. In a gain branch it applies \(A_{t,s}\)
+to the new velocity. In a loss branch the velocity is
+unchanged. This follows by expanding the loss survival or
+by partitioning at the finitely many observation times.
+
+\section{The marked collision expansion}
+
+We use the molecule expansion and the absolute geometric bounds
+of \cite{DHM} in their version arXiv:2408.07818v3. We give the
+changes at the level of the pushforwards, the signed
+cancellations, and the one-root comparison. This identifies which
+estimates can be applied to signed record kernels.
+
+Let \(0=t_0<t_1<\cdots<t_m=T\) be their time layers with
+\(\tau=T/m\). The parameters \(A_\ell,\Lambda_\ell,\Gamma\) and
+the exponents \(\beta_\ell,\theta_\ell\) refer to their
+Definition 1.6. They depend on the kinetic bounds, not on \(S\).
+In particular \(m\) is fixed, and the positive exponents
+\(\theta_\ell\) have fixed gaps. We take \(\beta_0=\beta/2\).
+The spatial covering bounds in the molecule estimates are
+unchanged up to constants with the cube norm: a cube can
+be covered by a fixed finite family of radius-one balls
+centered on translates of the integer lattice. The phase
+integrals commute with simultaneous spatial translation,
+and the cube norm of a translated input is bounded
+uniformly by a fixed multiple of its original norm.
+
+\begin{lemma}[Marked expansion and estimates]\label{lem:marked}
+For every schedule \(S\), there is a signed one-root kernel
+\(G^A_\ell\) for each layer. It satisfies, uniformly in \(S\),
+\begin{equation}\label{eq:mainnorm}
+  W_{\beta_\ell}(G^A_\ell-G_{t_\ell})\leq C\eps^{\theta_\ell}
+       \qquad (1\leq\ell\leq m).
+\end{equation}
+At the final layer the marked factorial kernel satisfies
+\begin{equation}\label{eq:markedcomp}
+ \bigl\|\mathcal F^S_r(T)-(G^A_m)^{\otimes r}\bigr\|_{1,\TV}
+        \leq C\eps^{c_1}
+\end{equation}
+uniformly over \(1\leq r\leq\lfloor|\log\eps|\rfloor\),
+with \(c_1>0\).
+\end{lemma}
+
+\begin{proof}
+\textit{Inserting records into the exact expansion.}
+On a slab, a transport kernel acts by pushing forward the phase
+variables and appending the velocities along the prescribed
+particle lines for the retained labels. Marginalization integrates
+out the dropped labels and their records. For a fixed physical
+phase parameter the append map on its input record is measurable
+and its pushforward contracts total variation. Integrals of
+weights times tensor products of record kernels obey, pointwise
+in the retained phases, the bound
+\begin{equation}\label{eq:majorant}
+ \left\|\int w(Z,\zeta)\,(\Phi_{Z,\zeta})_\#
+                   \bigotimes_j U_j(\zeta_j;\cdot)\,d\zeta\right\|_{\TV}
+ \leq \int |w(Z,\zeta)|\prod_j
+                  \|U_j(\zeta_j;\cdot)\|_{\TV}\,d\zeta .
+\end{equation}
+This also holds for an input which is a joint signed kernel
+on several lines, with its joint norm in place of the
+corresponding product. A graph count in the scalar expansion
+therefore counts phase diagrams with a single attached kernel
+per factor. There is no sum over possible records.
+
+Deng, Hani, and Ma's Lemma 5.6 identifies the individual paths
+of a physical collision component with their counterparts
+in the full truncated evolution throughout the slab. The
+Penrose regrouping in their Proposition 5.10 starts with these
+components fixed. It expands overlap indicators between the
+components and hence alters which overlap edges are present.
+Such edges prescribe no deflection of the phase paths. The
+append map is common to all graphs in each regrouped
+indicator identity. In Proposition 5.12, integrating out a
+line integrates its entire record. In Proposition 5.16 the
+factorization over separate components follows by tensoring
+their append maps. In particular a one-root component has
+just one carried input record, belonging to the same physical
+label as the output. Its other input records integrate out.
+The relation between the joined multilayer paths and the
+prescribed slab paths is the trajectory identity
+(5.92)--(5.94) of \cite{DHM}. These observations also apply to
+the subtraction of the one-root overlap constraint in
+(5.83)--(5.85): on a fixed underlying phase evolution the
+multiplicative indicators differ, and the retained record
+does not change.
+
+At time zero all record factors are deterministic at fixed
+phase and the initial factoring identity (5.78) acts on the
+scalar exclusion indicators. Thus the exact argument
+(5.41)--(5.46), with these pushforwards, gives the kernel
+version of Proposition 3.25. In particular, the truncated
+factorial kernel is
+\begin{equation}\label{eq:cumulants}
+ \widetilde{\mathcal F}^{S}_s(t_\ell)=
+  \sum_{H\subseteq[s]}(G^A_\ell)^{\otimes([s]\setminus H)}
+                       \otimes E^S_H(t_\ell)
+    + \mathrm{Err}^S(t_\ell),\qquad E^S_\varnothing=1 .
+\end{equation}
+Here factors in disjoint labels use disjoint phase and
+record coordinates. \(G^A_\ell\) is the signed one-root
+recurrence (3.16) with the carried record. Its scalar
+marginal is \(f^A(t_\ell)\) in \cite{DHM} since integration
+of the record commutes with every pushforward. The one-root
+and connected remainders have precisely the same lists of
+absolute phase integrals as (3.16)--(3.18), with a carried
+scalar factor replaced by the norm of the corresponding
+kernel. To obtain (3.19), the transport of a previous
+remainder is bounded by its total variation under the
+unmarked positive transport. Transport with append is
+contractive, so the same prefactor applies.
+
+\textit{The one-root induction.}
+Initially \(G^A_0=G_0\). At a later slab replace incoming
+one-root kernels by \(G_{t_{\ell-1}}\) and the other one-root
+factors by \(f_{t_{\ell-1}}\). Their differences have \(W_{\beta_{\ell-1}}\)
+norm \(O(\eps^{\theta_{\ell-1}})\) by induction and
+contraction under record integration. The bound of Proposition 14.3
+permits a different envelope on each leaf and is proved
+by an absolute integral, so \eqref{eq:majorant} applies.
+Summing the replacement estimates gives a fixed
+power of \(|\log\eps|\) times \(\eps^{\theta_{\ell-1}}\),
+as in (14.13), absorbed by the gap in exponents.
+There is no replacement error at the first slab.
+
+For tree terms, the C/O involution in Proposition 14.2
+changes a highest atom outside the descendants of the
+highest atom on the root line. Its two outgoing ends
+are free. As in (7.15), integrating them and the event time
+cancels the C and O alternatives. The root record is
+independent of those outgoing ends and that atom because
+it is carried by the fixed root line and its predecessors,
+which do not pass through the chosen atom. The same
+cancellation thus leaves the tree class of (14.6).
+
+For a remaining tree use (14.7) and (14.14)--(14.18) of
+\cite{DHM}. At a vertex of time \(s\), let \(X_j\) be its
+four phase-edge positions at that time in the laboratory
+coordinate. Edge 1 leads to the fixed output and edges 3
+and 4 are its two incoming edges, with 3 on the same
+particle line as 1. Their position constraints with an
+interpolated contact displacement are
+\[
+ X_3=X_1,\qquad X_4=X_2,\qquad X_2=X_1+\lambda\eps\omega,
+       \qquad 0\leq\lambda\leq1 .
+\]
+The two velocity maps, the integrand's flux and the time
+domain do not depend on \(\lambda\). Following the
+physical root label from a fixed terminal phase point
+therefore keeps both its slab velocity record and its
+incoming phase point fixed. At a vertex on that label,
+changing \(\lambda\) translates the child's subtree entered
+at edge 4. At a vertex off the label, the translated
+subtree also contains no carried input. This verifies that
+the carried kernel sits at identical arguments for every
+paired parameter. In particular the \(\nabla_x\) in the
+finite-diameter telescope (14.23)--(14.26) acts solely
+on scalar bath leaves. They have the uniform bound (1.29).
+Applying the positive bound used for (14.22), with the
+carried kernel bounded by its scalar mass, gives the same
+finite-diameter error after the tree sum. This argument is
+valid for arbitrary observation times inside the slab.
+
+In the zero-diameter series the label on the fixed root
+end travels through the two legs of its own line at
+each node. In the gain branch it arrives with its
+postcollision velocity, and in the loss branch the
+record follows a free segment. The other incoming
+subtree is integrated as a scalar. The recursive tree
+sum (14.17)--(14.21) is therefore the linear
+Duhamel series for \(Q(G,f)\) with both its gain and loss,
+including the intermediate free-flight append maps
+from Section~\ref{sec:records}. The sum over the second
+subtree is the nonlinear bath \(f\), by the unmarked
+tree identity. The absolute geometric bound (14.19)
+controls the tail of this series via
+\eqref{eq:majorant}. The series with fixed incoming kernels solves the marked
+Duhamel equation by the product expansion (14.21);
+the terms beyond each partial degree are summable by
+(14.19) and \eqref{eq:majorant}. To identify its sum,
+take the difference \(U\) with the kinetic marked law
+on the slab. It has zero incoming value and satisfies the
+linear Duhamel equation in the bath \(f\). With a positive, strictly
+decreasing affine Gaussian weight \(b(u)\) below the
+weights of both kernels, the estimate (A.7)--(A.10)
+of \cite{DHM} applied to the nonnegative fiber norms gives
+\[
+ W_{b(u)}(U_u)\leq C\int_0^u (u-s)^{-1/2}W_{b(s)}(U_s)\,ds .
+\]
+Here \(A_{u,s}\) transports the spatial variable and
+appends values without increasing the fiber norm.
+The absolute Gaussian estimate applies to the linear
+product since the bath is bounded in its Gaussian
+weighted supremum norm. Iterating the integrable
+Volterra inequality gives \(U=0\).
+Thus the leading comparison is with \(G_{t_\ell}\).
+
+Subleading one-root terms in \cite[\S14.3]{DHM} are
+bounded by absolute molecules. For their leaf estimates
+use
+\[
+ \|G^A_j(z;\cdot)\|_{\TV}
+   \leq f_{t_j}(z)+\|G^A_j(z;\cdot)-G_{t_j}(z;\cdot)\|_{\TV}.
+\]
+This is the same regular-plus-small decomposition of
+phase envelopes as in their proof of (14.28).
+Connected errors in \eqref{eq:cumulants} and the new
+slab remainders have the same two classes of absolute
+molecules as Proposition 6.2. Use the regular-plus-small envelope decomposition in the
+proof of their Proposition 6.2 when applying its weights.
+No estimate on a derivative of \(G^A_j\) is required.
+The large cutoff tail and geometric gain there are
+unchanged. This closes the simultaneous induction
+for \eqref{eq:mainnorm} and the Proposition 6.2 bounds
+in \(\|\cdot\|_{1,\TV}\).
+It uses only the arbitrarily small diameter, the
+fixed time partition and the phase estimates.
+
+\textit{Removing the time truncation.}
+In each term of the telescoping difference (4.13), the
+two coupled phase evolutions from a common state
+agree as paths on the good slab event in Proposition 4.7.
+Hence their record pushforwards agree there, including
+the common prior history. On the exceptional event
+the fiber comparison is bounded by the sum of the
+two positive restricted pushforwards. The integrated
+norm of this sum is exactly bounded by the positive
+mass bound used on the right of (5.98). In particular
+the absolute truncation-error molecule bound in
+(5.99)--(5.100) and Proposition 6.3 applies, with no
+endpoint cancellation. This bounds
+\(\mathcal F^S_r(T)-\widetilde{\mathcal F}^S_r(T)\).
+Lastly, integrate \eqref{eq:cumulants} using
+\(\|G^A_m\|_{1,\TV}\leq1+C\eps^{\theta_m}\)
+and the connected error and remainder bounds already
+obtained. For \(r\leq|\log\eps|\), the factors
+\((1+C\eps^{\theta_m})^r\) stay bounded and the
+binomial sum over nonempty \(H\) is controlled by the
+factor \(\eps^{(C_{14}^*)^{-1}|H|}\) in their (6.3).
+The hierarchy of cutoff orders absorbs the
+transport factors for previous remainders exactly as
+in the calculation following (6.6) of \cite{DHM}.
+This proves \eqref{eq:markedcomp}.
+\end{proof}
+
+\section{From kernel comparisons to path laws}
+
+By \eqref{eq:markedcomp} and the integral form of
+\eqref{eq:mainnorm},
+\[
+ \|\mathcal F^S_r(T)-G_T^{\otimes r}\|_{1,\TV}
+ \le C\eps^{c_2},
+\]
+uniformly in \(r\leq|\log\eps|\) and in all finite
+observation sets. Here the tensor replacement costs
+at most \(Cr\eps^{\theta_m}(1+C\eps^{\theta_m})^{r-1}\),
+and the logarithmic factor is absorbed by decreasing \(c_2\). Integrating out the
+terminal velocity, this compares terminal positions and
+finite velocity records. The Borel sigma-field of
+\(D([0,T];\R^d)\) is generated by a countable dense set of
+velocity evaluations including \(T\). Approximate any bounded
+path test by its conditional expectations on the increasing
+finite observation sigma-fields under the sum of the two
+finite measures. These approximants are bounded by the same
+constant and converge in \(L^1\) under both measures.
+Thus the same total variation bound holds on
+\((\R^d\times D([0,T];\R^d))^r\) for the \(r\)
+terminal positions and full velocity paths. On both laws
+the full position history is the measurable reconstruction
+\begin{equation}\label{eq:reconstruct}
+ x_t=x_T-\int_t^T v_s\,ds .
+\end{equation}
+The map is Borel by approximation of the integral with
+deterministic-time sums. Pushing forward proves
+\eqref{eq:main}.
+
+For the normalization, set \(W_r=(N)_r/\mu^r\).
+The initial factorial insertion formula gives
+\(\E(N)_k\leq \mu^k\) for every \(k\). Its \(r\)-label lower
+bound is \(\E W_r\geq 1-C(r^2\eps^d+r\eps)\).
+Under \(f_0^{\otimes r}\) the prescribed labels overlap
+with probability \(O(r^2\eps^d)\), and the forbidden
+union of their position balls captures an additional
+expected number \(O(r\mu\eps^d)\) of centers. This follows from the same
+insertion formula at order one and bounded spatial
+density \(\int f_0(x,v)\,dv\). The identity
+\[
+ (N)_r^2=\sum_{j=0}^{r}\binom rj^2\,j!\,(N)_{2r-j}
+\]
+gives \(\E W_r^2\leq\exp(r^2/\mu)\),
+since \(\binom rj^2 j!\leq r^{2j}/j!\).
+It follows that
+\(\E(W_r-1)^2\leq C(r\eps+r^2\eps^d+r^2/\mu)\)
+in the indicated range. On each count component the
+conditional path law of the ordered distinct labels is
+a probability law weighted by \(W_r\) in the
+factorial measure. Cauchy--Schwarz and
+\(\Prob(N<r)\leq\E(W_r-1)^2\) thus bound the
+change to uniform sampling given \(N\geq r\)
+by a positive power of \(\eps\), uniformly in \(r\). This completes the proof of
+Theorem~\ref{thm:path}.
+
+\begin{corollary}[Empirical law of paths]\label{cor:empirical}
+The empirical path measure
+\(\widehat{\mathcal P}_\eps=\mu^{-1}\sum_{i=1}^N\delta_{\gamma_i}\)
+converges weakly in probability to \(\mathcal P_f\).
+Uniformly over measurable \(|H|\leq1\), for some \(c_4>0\),
+\[
+ \E\big|\widehat{\mathcal P}_\eps(H)-\mathcal P_f(H)\big|^2
+      \leq C\eps^{c_4}.
+\]
+\end{corollary}
+\begin{proof}
+The first moment and the off-diagonal part of the second
+moment use \eqref{eq:main} for \(r=1,2\). The diagonal
+contributes at most \(\mu^{-2}\E N\leq \mu^{-1}\).
+For the measure convergence, the mean mass outside each
+compact set differs from \(\mathcal P_f\) there by
+\(O(\eps^{c_4})\) after reducing \(c_4\) if necessary.
+Tightness of \(\mathcal P_f\) therefore controls the mass
+outside large compact sets in probability. On a compact
+set the unit bounded-Lipschitz class admits a finite
+uniform net. Applying the second moment bound to its
+finite list of tests proves weak convergence in probability.
+\end{proof}
+
+\begin{corollary}[Two-time velocity moments]\label{cor:acf}
+Let \(v_t\) denote the coordinate evaluation of velocity on
+path space. For some \(C,c_3>0\),
+\[
+ \sup_{s,t\in[0,T]}
+ \left|
+ \int v_s\otimes v_t\,d\mathcal P_{\eps,1}
+ -\int v_s\otimes v_t\,d\mathcal P_f
+ \right|\leq C\eps^{c_3}.
+\]
+The same bound, with possibly smaller \(c_3\), holds for
+the covariances after normalizing the factorial measure to
+mass one.
+\end{corollary}
+\begin{proof}
+The initial one-root factorial density differs from \(f_0\)
+by a factor in \([1-C\eps,1]\), by the
+insertion formula and the union bound. Under the factorial
+law the time marginal's second velocity moment equals its
+initial value exactly, by microscopic conservation of
+total energy. Its initial value differs by \(O(\eps)\)
+from the conserved kinetic second moment. The TV bound,
+applied to \(|v|^2\mathbf 1_{|v|\le R}\), and the Gaussian
+tail of \(f_t\) now give
+\[
+ \sup_{t\le T}\int |v_t|^2\mathbf 1_{|v_t|>R}\,d\mathcal P_{\eps,1}
+ \le C(\eps+R^2\eps^c+e^{-c_0R^2})
+\]
+for \(R\ge 1\). For the two-time tensor, truncate both
+velocity factors at \(R\) and apply the TV estimate at
+cost \(CR^2\eps^c\). The tail is bounded by
+Cauchy--Schwarz from the displayed estimate and uniform
+second moments. Take \(R^2\) to be a sufficiently large
+multiple of \(\log(1/\eps)\) and absorb the logarithm into
+a smaller power. The first moment comparison follows by
+the same truncation and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Dependence of the initial decay on the bath}
+
+The limiting trajectory comparison uses the actual time-dependent
+scattering rates of \(f_t\). Even the initial two-time decay rate
+can change with the spatial profile. Set \(C(t)=\E[V(0)\cdot V(t)]\)
+in the kinetic path law. Its right derivative at zero is
+\[
+ C'(0+)=-\frac12\int_{\R^d}\int_{\R^{2d}}\int_{\mathbb S^{d-1}}
+     [(v-w)\cdot\omega]_+^3
+        f_0(x,v)f_0(x,w)\,d\omega\,dv\,dw\,dx.
+\]
+Indeed, \eqref{eq:generator} gives the integrand before
+symmetrization as the negative of
+\([(v-w)\cdot\omega]_+^2(v\cdot\omega)\).
+Averaging it with the term under
+\((v,w,\omega)\mapsto(w,v,-\omega)\) gives the formula.
+Differentiation at zero follows from the generator identity,
+right continuity and the Gaussian velocity bounds.
+In particular, for \(f_0(x,v)=\rho(x)M_\theta(v)\) with a
+centered Maxwellian of covariance \(\theta I_d\), the initial
+variance is \(d\theta\) and \(C'(0+)\) is a strictly negative
+constant depending on \(d,\theta\) times \(\int\rho^2\,dx\).
+Spatial dilation of a fixed probability density changes
+this slope while retaining the same initial velocity law.
+
+
+\section{Forward and backward collision records}
+\label{neqextra:section}
+
+In the fixed-dimensional setting of Theorem~\ref{thm:path},
+the outgoing velocity of a tagged collision contains its
+oriented contact direction. This permits direct comparisons
+of collision records, including histories viewed from their
+terminal positions and velocities. We give the corresponding
+kinetic kernels.
+
+\subsection{The jump kernel and the first collision}
+For \(u\ne v\), put \(e=(v-u)/|v-u|\), and define
+\begin{equation}\label{neqextra:carleman}
+ k_t(x;v,u)
+ =|v-u|^{2-d}
+ \int_{\{w\in\R^d:\,w\cdot e=u\cdot e\}}
+             f_t(x,w)\,d\mathcal H^{d-1}(w),\qquad
+ \lambda_t(x,v)=\int_{\R^d}k_t(x;v,u)\,du .
+\end{equation}
+Here \(\mathcal H^{d-1}\) is Euclidean area on the indicated
+hyperplane. The jump term in \eqref{eq:generator} is
+\[
+ \int k_t(x;v,u)[\varphi(x,u)-\varphi(x,v)]\,du .
+\]
+Indeed, at a fixed normal \(\omega\) write the bath velocity
+as \(w=w_\perp+(v\cdot\omega-\alpha)\omega\),
+where \(\alpha=(v-w)\cdot\omega>0\).
+The outgoing tag velocity is \(u=v-\alpha\omega\).
+The integration \(dw\) becomes \(dw_\perp\,d\alpha\),
+and \(du=\alpha^{d-1}\,d\alpha\,d\omega\). Dividing the
+flux factor \(\alpha\) by this Jacobian gives
+\eqref{neqextra:carleman}. In particular
+\(\lambda_t(x,v)\leq C(1+|v|)\) by the Gaussian bath bound.
+
+Let \(\sigma\) be the first strictly positive jump time of
+the tagged velocity, with \(\sigma=\infty\) if there is no
+jump in the observation interval. The record on \(\{\sigma\leq T\}\)
+consists of
+\[
+ \bigl(\sigma,X_0,V_0,V_\sigma,\omega_\sigma\bigr),
+ \qquad
+ \omega_\sigma=\frac{V_{\sigma-}-V_\sigma}
+                         {|V_{\sigma-}-V_\sigma|}.
+\]
+Give the record a separate value on \(\{\sigma=\infty\}\).
+On the microscopic paths, \(\omega_\sigma\) is the normal
+pointing from the tagged center toward its collision partner.
+The elastic rule gives this direction whenever the velocity
+changes. The exceptional simultaneous or grazing encounters
+have zero probability under the absolutely continuous initial
+law. In the kinetic law, jumps of zero size have zero flux.
+These records are Borel functions of the paths. On their
+common support of finite step velocity paths, the first
+jump time is the infimum of positive rational evaluation
+times for which the velocity differs from \(V_0\),
+also allowing \(T\) as an evaluation time. Evaluation at
+the jump time is obtained by right-continuous approximation.
+
+\begin{corollary}[First-collision records]\label{neqextra:first}
+Under the hypotheses of Theorem~\ref{thm:path}, the joint
+law of the first-collision records of \(r\) uniformly sampled
+distinct labels, conditional on \(N\geq r\), differs by
+\(O(\eps^c)\) in total variation from \(r\) independent
+copies of the kinetic record, uniformly for
+\(1\leq r\leq\lfloor|\log\eps|\rfloor\).
+The kinetic first-collision density, omitting the normal
+that is determined by \(v,u\), is
+\begin{equation}\label{neqextra:first-density}
+ f_0(x,v)\exp\!\left(-\int_0^s\lambda_a(x+av,v)\,da\right)
+          k_s(x+sv;v,u)\,dx\,dv\,ds\,du ,
+ \qquad 0<s\leq T .
+\end{equation}
+The no-collision mass is the integral of
+\(f_0(x,v)\exp(-\int_0^T\lambda_a(x+av,v)\,da)\).
+\end{corollary}
+\begin{proof}
+Before the first jump the kinetic particle follows \((x+sv,v)\).
+Along this segment the conditional survival solves the scalar
+loss equation with hazard \(\lambda_s(x+sv,v)\).
+Multiplying by the jump kernel at \(s\) yields
+\eqref{neqextra:first-density}; integrating it and the
+survival mass gives total mass one. The microscopic
+comparison follows by pushing forward the path measures
+in Theorem~\ref{thm:path}. The pushforward contracts total
+variation and the rule for \(\omega_\sigma\) applies on each
+of the two laws.
+\end{proof}
+
+\subsection{Time reversal of a tagged history}
+
+For \(s\in(0,T)\) view the kinetic path backward as
+\(Z^\leftarrow_s=(X_{T-s},V_{(T-s)-})\).
+At \(s=0,T\), take respectively \((X_T,V_T)\) and
+\((X_0,V_0)\). There is almost surely no collision at a
+prescribed deterministic endpoint. With this convention
+the reversed velocity is right continuous and the streaming
+velocity of the reversed position is \(-V^\leftarrow_s\).
+The reversal, with its endpoint conventions, is measurable
+on these paths because left limits can be obtained by
+countable evaluations.
+
+For a time \(b\in(0,T)\), at phase points with \(f_b(x,v)>0\)
+set
+\begin{equation}\label{neqextra:back-kernel}
+ k_b^\leftarrow(x;v,u)
+   = \frac{f_b(x,u) k_b(x;u,v)}{f_b(x,v)},\qquad
+ \lambda_b^\leftarrow(x,v)=\int_{\R^d}
+                              k_b^\leftarrow(x;v,u)\,du .
+\end{equation}
+These expressions are prescribed only on the support of the
+conditioning phase density. The gain numerator is finite
+there. To see this, the elastic collision transformation
+preserves \( |u|^2+|w|^2 \) and the absolute normal flux.
+The Gaussian bound on the product of the two incoming
+densities therefore bounds the outgoing gain density by
+\(C(1+|v|)e^{-2\beta|v|^2}\).
+
+\begin{corollary}[Backward jump law]\label{neqextra:backward}
+The law of \(Z^\leftarrow\) is Markov, starts with density
+\(f_T\), and has streaming operator \(-v\cdot\nabla_x\).
+Its jump kernel at reversed time \(s\) is
+\(k_{T-s}^\leftarrow(x;v,u)\) on \(\{f_{T-s}>0\}\).
+Reversing all microscopic tagged trajectories preserves the
+bound of Theorem~\ref{thm:path} with the corresponding
+product backward law.
+\end{corollary}
+\begin{proof}
+The forward law is Markov with one-time phase density \(f_b\).
+Its transition kernels satisfy the reversed Bayes identity
+\[
+ f_b(z)\,dz\,P_{b,a}^\leftarrow(z,dz')
+       = f_a(z')\,dz'\,P_{a,b}(z',dz),\qquad 0\le a<b\le T .
+\]
+The forward Markov factorization at finitely many times
+shows by disintegration that these are the transitions
+of the reversed law. The same identity for a segment
+with no jump, conditional on the terminal state \((x,v)\)
+at forward time \(b\), gives the backward survival through
+earlier forward time \(a\) as
+\begin{equation}\label{neqextra:back-survival}
+ \frac{f_a(x-(b-a)v,v)}{f_b(x,v)}
+ \exp\!\left(-\int_a^b \lambda_q(x-(b-q)v,v)\,dq\right).
+\end{equation}
+The no-jump forward evaluation uses ballistic transport
+with unit spatial Jacobian. The formula therefore remains
+well-defined even when the numerator vanishes.
+
+To identify the first reversed jump, let \(a\in(0,b)\) be
+its forward time and \(u\) the preceding forward velocity.
+Set \(x_a=x-(b-a)v\). The forward jump flux at \((a,x_a)\)
+from \(u\) to \(v\) is \(f_a(x_a,u)k_a(x_a;u,v)\).
+Multiply by the probability of no further jump between
+\(a\) and \(b\) and divide by \(f_b(x,v)\) to obtain the
+conditional first reversed jump measure in \(da\,du\).
+In this computation the density at \(a\) comes from the
+full law before that jump. Thus the event treated is the
+last jump before \(b\), regardless of the earlier history.
+Where \(f_a(x_a,v)>0\), the result is precisely
+\eqref{neqextra:back-survival} times
+\(k_a^\leftarrow(x_a;v,u)\,da\,du\).
+Equivalently the negative logarithmic derivative of
+\eqref{neqextra:back-survival} with respect to \(b-a\)
+is \(\lambda_a^\leftarrow(x_a,v)\). This follows from
+\[
+ (\partial_a+v\cdot\nabla_x)f_a(x,v)
+  =\int_{\R^d} f_a(x,u)k_a(x;u,v)\,du-\lambda_a(x,v)f_a(x,v).
+\]
+At an interior point where \(f_a(x,v)=0\), its derivative
+along the free characteristic vanishes by nonnegativity.
+The displayed equation then gives zero incoming gain there,
+so no division by zero is needed in the first-jump law.
+The survival formula already represents any zero survival
+probability. The reverse path has finitely many jumps
+almost surely by forward nonexplosion. This proves the
+stated characteristics of the reversed process. Applying
+the measurable reversal map in each coordinate to the
+microscopic and kinetic path measures proves the final
+comparison.
+\end{proof}
+
+\section{Periodic equilibrium in joint large dimension}\label{sec:setting}
+
+At fixed dimension, the linear kinetic description of an
+equilibrium tag goes back to \cite{VBLLS,BGSR}.
+The estimates in this part track the dimension and retain all
+velocity observations on the time interval. 
+Throughout the periodic part of the paper \(V\) is spatial
+dimension, \(N\) is particle number, and \(a\) is the diameter
+on the unit flat torus \(\mathbb T^V\). Positions are uniform
+on the admissible configurations and velocities are initially
+independent \(N(0,I_V)\) variables. This measure is invariant for
+the elastic flow. Write \(\sigma_V=|\mathbb S^{V-1}|\) and
+\(\kappa_V=|B_1^V|\), and set
+\begin{equation}
+ \alpha=Na^{V-1},\qquad
+ \alpha\sigma_V=V\sqrt{\pi},\qquad
+ \Xi_{N,V}=\frac{\log\log N}{V^2\log\log(V+3)} .
+ \label{sec:scale}
+\end{equation}
+The linear tagged process in the Maxwell bath then has mean
+collision rate \(V\). The notation \(\Xi_{N,V}\to\infty\)
+always includes \(V\to\infty\).
+For example, \(V=\lfloor(\log\log N)^{1/3}\rfloor\)
+satisfies this condition.
+
+\begin{theorem}\label{main:paths}
+Fix the number \(r\) of tagged labels. Under \eqref{sec:scale}
+and \(\Xi_{N,V}\to\infty\), their uncentered velocity paths on
+\([0,V]\), as a joint law on
+\(D([0,V],(\R^V)^r)\), differ in total variation by
+\(O_{r,L}(V^{-L})\) from \(r\) independent stationary
+linear Boltzmann paths, for each fixed \(L>0\). The same total
+variation bound holds for the equilibrium measure on the shell
+\(\sum_i v_i=0\), \(\sum_i|v_i|^2=V(N-1)\).
+
+Let \(U_i=v_i-N^{-1}\sum_j v_j\) and fix \(k\). On every fixed
+time interval, the vector of the first \(k\) Cartesian
+coordinates and the energy fluctuation
+\[
+ \frac{|U_i|^2-V}{\sqrt{2V}},\qquad 1\le i\le r,
+\]
+converges in \(J_1\) to \(r(k+1)\) independent stationary
+Ornstein--Uhlenbeck coordinates \(dY=-2Y\,dt+2\,dB\).
+The same weak path limit holds on the momentum--energy shell.
+\end{theorem}
+
+\begin{theorem}\label{main:acf}
+For the canonical microscopic flow set
+\[
+ C^0_{N,V}(t)=
+ \frac{\E[U_1(t)\cdot U_1(0)]}{V(1-1/N)} .
+\]
+Under \eqref{sec:scale} and \(\Xi_{N,V}\to\infty\), uniformly
+for \(0\le t\le V\),
+\begin{equation}
+ C^0_{N,V}(t)=e^{-2t}
+   +\frac{e^{-2t}}{8V}(2t-1+e^{-2t})+O(V^{-3/2}).
+ \label{main:acf:eq}
+\end{equation}
+Its first passage to \(e^{-1}\) occurs at
+\[
+ t_e=\frac12+\frac{1}{16e V}+O(V^{-3/2}).
+\]
+In units given by the stationary microscopic collision rate this
+is \(V/2+1/(16e)+O(V^{-1/2})\). All these estimates also hold on
+the zero-momentum shell with squared radius \(V(N-1)\).
+\end{theorem}
+
+At fixed dimension, the linear Boltzmann comparison and
+diffusion of tagged positions were established in \cite{BGSR}.
+The comparison here retains the velocity records as measures
+and makes the constants dimension dependent in explicit form.
+The OU limit in \cite{BGSRMass} uses a massive tracer in a
+rarefied gas. Here every particle has the same mass, and the
+small jump arises by projection in large dimension.
+Collective equilibrium fluctuations at fixed dimension are treated in
+\cite{BGSSLong}. The tagged energy coordinate here instead measures
+the motion of an individual particle. For the spatially inhomogeneous
+setting in Section~\ref{resp:section}, the conserved-score responses
+complement the short-time fluctuation result in \cite{BGSSFluct}
+by identifying specific projections throughout a regular kinetic
+interval.
+The sufficient growth condition in \eqref{sec:scale} comes from
+the maximal retained order of the collision expansion.
+
+\section{Comparison of retained collision forests}
+\label{geom:section}
+
+We use \(r\) roots and allow at most \(M\geq1\) births. Write
+\(\omega_V=\sigma_V/V\) for the volume of the unit ball in
+\(\mathbb R^V\), and put \(L=r+M\). An observation horizon \(T\geq1\)
+also bounds every time interval used in the backward construction.
+We use unit Haar measure on the torus and unit probability measure on
+the sphere of collision normals. The Gaussian parameters of a forest
+are the root velocities and the velocities inserted at the births.
+A forest with \(j\) births has at most \(2^j(r)_j\) choices of signs
+and parents, where
+\[
+ (r)_j=r(r+1)\cdots(r+j-1).
+\]
+The collision factor at each birth includes
+\(\alpha\sigma_V\) in these conventions.
+
+\subsection{The exceptional sets for free flight}
+
+Use \(E\geq1\) as a bound on the square root of the total energy
+\(\sum |v|^2\) of the root and inserted Gaussian variables. During
+either backward construction all active speeds are then at most \(E\).
+For a relative starting location \(q\in\mathbb T^V\) choose a lift in
+\([-1/2,1/2]^V\). If \(\operatorname{dist}(q,\mathbb Z^V)\geq R\)
+and \(0<u\leq R/2\), the set of relative velocities \(w\) with
+\(|w|\leq2E\) for which
+\[
+ \min_{0\leq s\leq T}\operatorname{dist}(q-sw,\mathbb Z^V)\leq u
+\]
+has Lebesgue measure at most \(C_*(u/R)^{V-1}\), where one can take
+\begin{equation}
+ C_*=
+ (2\lceil2ET+2\rceil+1)^V
+ \frac{(2E)^V}{V}\frac{\sigma_{V-1}2^{V-1}}{V-1}.
+ \label{geom:cone}
+\end{equation}
+Indeed, only the lattice points in the indicated coordinate box can
+occur. For a specified lift \(p=q-m\), the possible directions of
+\(w\) lie in a cap of angle at most
+\(\arcsin(u/|p|)\leq 2u/|p|\). Integrating the spherical area
+\(\sigma_{V-1}\sin^{V-2}\theta\,d\theta\) and the radial volume
+\(s^{V-1}\,ds\) gives \eqref{geom:cone}.
+When \(q=0\), the estimate with \(R=1\) applies to encounters with
+all nonzero lattice translates.
+
+We need this volume estimate also after scattering. Let \(v\) be a
+fixed parent velocity, \(u\) a standard Gaussian velocity and \(n\)
+an independent uniform normal. The scattered parent and child are
+\[
+ v'=v+((u-v)\cdot n)n,\qquad
+ u'=u-((u-v)\cdot n)n.
+\]
+The following density bounds hold for their laws at \(y\ne v\):
+\begin{equation}
+ \begin{split}
+ f_{v'}(y)&\leq
+ \frac{2}{\sqrt{2\pi}\,\sigma_V}|y-v|^{-(V-1)},\\
+ f_{u'}(y)&\leq
+ \frac{(2\pi)^{-(V-1)/2}\sigma_{V-1}}{\sigma_V}
+ |y-v|^{-1}.
+ \end{split}
+ \label{geom:scatter-density}
+\end{equation}
+For the first bound, use polar coordinates for the normal direction
+and the signed normal displacement. The displacement, conditionally
+on the normal, has density bounded by \((2\pi)^{-1/2}\). For the
+second, \(u'\) at fixed \(n\) is supported on the affine hyperplane
+\((y-v)\cdot n=0\), with hyperplane density bounded by
+\((2\pi)^{-(V-1)/2}\). Coarea on the sphere of normals gives its
+mixture density at \(y\ne v\) with the factor
+\(\sigma_{V-1}/(\sigma_V|y-v|)\). One can apply coarea away from
+\(y=v\) and let the excluded radius decrease to zero. There is
+no atom at \(v\) because the conditional Gaussian has
+dimension \(V-1\geq1\).
+
+For a measurable set of volume \(m\) and \(0\leq p<V\),
+radial rearrangement gives the bound
+\[
+ \int_B |y-v|^{-p}\,dy
+ \leq \frac{\sigma_V}{V-p}(m/\omega_V)^{(V-p)/V}.
+\]
+Thus if \(m\leq C_* h^{V-1}\) with \(0<h\leq1/2\),
+each of the probabilities bounded in \eqref{geom:scatter-density}
+is at most \(C_{**}\sqrt h\), with
+\begin{equation}
+ C_{**}=(2\pi)^{-V/2}(C_*+\omega_V)
+   +\frac{2}{\sqrt{2\pi}}(C_*/\omega_V)^{1/V}
+   +\frac{(2\pi)^{-(V-1)/2}\sigma_{V-1}}{V-1}
+                  (C_*/\omega_V)^{(V-1)/V}.
+ \label{geom:prob-constant}
+\end{equation}
+The exponents \((V-1)/V\) and \((V-1)^2/V\) are at least \(1/2\).
+The first summand in \eqref{geom:prob-constant} also covers an
+unscattered child and a relative parent--child velocity. Indeed,
+conditionally on the normal, the latter is a Gaussian translated
+by the parent velocity, with an additional orthogonal reflection
+if the pair scatters. Its density is bounded by
+\((2\pi)^{-V/2}\).
+
+\subsection{Induction along a forest}
+
+Set
+\[
+ h=a^{1/(2(M+2))},\qquad R_i=h^{i+2}\quad (0\leq i\leq M).
+\]
+We require
+\begin{equation}
+ \begin{gathered}
+ h\leq\tfrac12,\qquad a+2Eh<\tfrac12,\qquad
+ (2M+2)a<\sqrt a,\\
+ L N\omega_Va^V\leq\tfrac14,\qquad L\leq N .
+ \end{gathered}
+ \label{geom:small}
+\end{equation}
+Discard birth times with any two consecutive times separated by
+less than \(h\). Over the simplex of \(j\) times in \([0,T]\),
+the excluded fraction is at most \(j(j+1)h/T\). This follows
+by considering each of the \(j+1\) spacings including those to the
+ends, which all have the same one-dimensional marginal.
+We use the full simplex for this upper bound, even when the
+retained time domain is smaller.
+
+Before the first birth, discard root configurations for which
+a pair of ideal free flights comes within \(R_0\) during \([0,T]\).
+Conditionally on the root velocities, the root position difference
+is uniform. The excluded probability for a pair is at most
+\[
+ 2^V\omega_V(2+2ET)\,R_0^{V-1}.
+\]
+To see this, cover a flight of length at most \(2ET\) by
+\(1+\lceil 2ET/R_0\rceil\) balls of radius \(2R_0\) for the
+starting location. The estimate also applies when the actual root
+positions are inadmissible, since root overlap is part of this
+exceptional set.
+
+Suppose the \((i-1)\)st step is good. At the \(i\)th birth the
+ideal parent is at distance at least \(R_{i-1}\) from every other
+old particle. For each changed velocity, exclude relative
+velocities giving distance at most \(R_i\) to any old particle
+except the parent or child of the birth, under free transport
+over the whole remaining horizon. The free-flight condition
+before this birth already controls the pairs with both velocities
+unchanged. In \eqref{geom:cone}, the ratio relevant to a changed
+pair is \(R_i/R_{i-1}=h\). Translation of the bad velocity set
+by the other old velocity leaves its volume unchanged. Therefore
+\eqref{geom:prob-constant} bounds the probability for each pair
+by \(C_{**}\sqrt h\), uniformly in the previous good history.
+
+The siblings have the same ideal position at the birth.
+Discard relative speeds below \(h\) and bad velocities for a
+nonzero lattice translate at distance threshold \(R_i\). If the
+siblings pass these tests, the zero lattice translate gives
+distance at least \(h^2>R_i\) at elapsed times at least \(h\).
+The sibling condition is therefore strong enough to start the
+next induction step. All requirements are imposed up to the
+end of the horizon under free flight, so the separation estimates
+for unchanged pairs remain available after future insertions.
+
+In the hard-sphere construction the new label is displaced by
+\(a n\) from the parent. On a good forest the velocities in the
+two constructions are identical and each position differs by
+at most \(ia\) after step \(i\). For pairs other than siblings
+in their first \(h\) units, the relative position error is
+at most \(2ia\), while the ideal separation is at least \(R_i\).
+Condition \eqref{geom:small} ensures that these pairs do not
+collide in the massive construction. During the first \(h\)
+units the physical siblings move apart from their contact on the
+backward branch selected by the gain or loss sign. More explicitly,
+the squared norm of their relative displacement has the form
+\(|an-sw|^2\) with \(n\cdot w\leq0\); the nonzero relative
+speed makes it strictly greater than \(a^2\) for \(s>0\).
+The other lattice images cannot enter this interval because
+\(a+2Eh<1/2\). This proves the comparison by induction.
+In particular the root velocities, and the root positions on
+the natural common lifts, coincide throughout the forest.
+
+All these estimates were made with Gaussian parameters of the
+ideal forest before the first failure. For a fixed preceding history
+with partial energy at most \(E^2\), integrate the next Gaussian and
+normal over their full laws. Imposing the total energy cutoff can
+only reduce the contribution. Each of the tails contributing to the comparison
+is counted even if the massive continuation after the first
+failure includes genuine recollisions. Summing the root guard,
+time gaps, and pair bounds shows that the exceptional mass
+divided by \(T^j/j!\) is at most
+\begin{equation}
+ B\sqrt h,\qquad
+ B=1+L^2+L^2\bigl[2^V\omega_V(2+2ET)+4C_{**}\bigr].
+ \label{geom:badmass}
+\end{equation}
+Here the factor \(4L^2\) bounds all tested changed and sibling
+pairs through \(M\) steps, and \(R_0^{V-1}\leq\sqrt h\).
+
+\subsection{Finite particle and energy errors}
+
+Let \(Z_m\) be the partition function for \(m\) hard centers
+with diameter \(a\), and let \(Z_{N-\ell}(x)\) be the partition
+function of the unfrozen centers conditional on avoiding
+\(\ell\) specified legal locations \(x\). In the unpinned
+\((N-\ell)\)-center law every single position is uniform.
+The union bound and sequential insertion give
+\begin{equation}
+ 1-\ell(N-\ell)\omega_V a^V
+ \leq \frac{Z_{N-\ell}(x)}{Z_{N-\ell}}\leq1,\qquad
+ 1\leq\frac{Z_{N-\ell}}{Z_N}
+       \leq(1-N\omega_Va^V)^{-\ell}.
+ \label{geom:partition}
+\end{equation}
+For \(\ell\leq L\), the resulting legal leaf density differs
+from one by at most \(4L N\omega_Va^V\) under
+\eqref{geom:small}, and is at most two. At a contact the same
+bounds hold for the admissible trace. In the normalization
+\(\alpha\sigma_V=V\sqrt\pi\) the product
+\(N\omega_Va^V\) equals \(\sqrt\pi\,a\). The hard collision
+coefficients with \(j\) births contain the falling-factorial
+correction
+\[
+ \prod_{\ell=r}^{r+j-1}(1-\ell/N),
+\]
+which differs from one by at most \(L^2/N\).
+
+Above the energy cutoff, the total parameter energy
+\(Q\) has the \(\chi^2_{V(r+j)}\) distribution. Elastic birth updates
+and hard-sphere flows preserve the corresponding Maxwellian factor.
+Every unsigned
+collision weight is at most \(2\sqrt Q\). Splitting the
+Gaussian exponential shows that
+\begin{equation}
+ \mathbb E[(2\sqrt Q)^j{\bf1}_{Q>E^2}]
+ \leq
+ U_j:=2^j(4j/e)^{j/2}2^{V(r+j)/2}e^{-E^2/8},
+ \label{geom:energy}
+\end{equation}
+with the middle factor set to one at \(j=0\).
+Use \(Q^{j/2}e^{-Q/8}\leq (4j/e)^{j/2}\) and
+\(\mathbb E e^{Q/4}=2^{V(r+j)/2}\). Together with
+the tree count and simplex volume, this proves the
+following integrated estimate.
+
+\begin{proposition}\label{geom:comparison}
+Consider matching retained signed forest parameters on a
+horizon at most \(T\), with at most \(M\) births. Suppose each
+tested factor has absolute value at most one and that the
+hard and ideal factors coincide on the retained good
+forests. This includes products of bounded tests at
+deterministic times on the tagged trajectories. Under
+\eqref{geom:small}, the difference of the resulting forest
+integrals is at most
+\begin{equation}
+ \begin{split}
+ &8\sum_{j=0}^M
+ \frac{(r)_j}{j!}(4E\alpha\sigma_V T)^j
+       \left(B\sqrt h+L N\omega_Va^V+\frac{L^2}{N}\right)\\
+ &\hspace{1.5em}
+ +4\sum_{j=0}^M\frac{(r)_j}{j!}(2\alpha\sigma_V T)^j U_j .
+ \end{split}
+ \label{geom:bound}
+\end{equation}
+One can make arbitrary common restrictions of the integration
+domains arising from the pruning.
+\end{proposition}
+
+\begin{proof}
+On the good under-cutoff part, the root tests and collision
+multipliers agree. Only the leaf density and the finite
+collision coefficients differ, and \eqref{geom:partition}
+bounds their error. On the bad under-cutoff part, the
+absolute integrals of both forests are bounded by
+\eqref{geom:badmass}, the pointwise leaf bound, and the
+collision weight \(2E\) per birth. Above the cutoff use
+\eqref{geom:energy} instead. For each bound, sum the signs
+and parents and use the full time simplex. This gives
+\eqref{geom:bound}.
+\end{proof}
+
+\begin{corollary}\label{geom:joint}
+Suppose \(r\) is fixed, \(1\leq T\leq V\),
+\(\alpha\sigma_V=V\sqrt\pi\), and
+\(\log(M+2)=O(V^2\log\log(V+3))\).
+If
+\[
+ \frac{\log\log N}{V^2\log\log(V+3)}\longrightarrow\infty ,
+\]
+then \eqref{geom:bound} tends to zero faster than any negative
+power of \(V\), with a suitable explicit \(E\).
+\end{corollary}
+
+\begin{proof}
+For example, choose
+\[
+ E^2=64\bigl[(V+\log(2+VT)+\log(2+L))L+V\bigr].
+\]
+The second sum of \eqref{geom:bound} is exponentially small in
+\(V\). This follows from \((r)_j/j!=\binom{r+j-1}{j}\leq2^{r+j}\)
+and \eqref{geom:energy}.
+The logarithms of the positive prefactors in the first sum,
+including \(B\), are bounded by
+\(\exp(O(V^2\log\log(V+3)))\), using
+\eqref{geom:cone}--\eqref{geom:prob-constant} and the elementary
+sphere-volume formula. Also
+\[
+ \log(1/a)=\frac{\log N-\log\alpha}{V-1},
+ \qquad \log\alpha=O(V\log(V+2)).
+\]
+Thus \(-\log(\sqrt h)=\log(1/a)/(4(M+2))\) dominates all
+these logarithms under the displayed joint regime. The terms
+\(L N\omega_Va^V=L\sqrt\pi\,a\) and \(L^2/N\) are smaller
+on the same scale. The same comparison verifies all the
+smallness conditions \eqref{geom:small}.
+\end{proof}
+
+\section{Comparison of tagged path laws}\label{mark:section}
+
+We use the unit torus, temperature one, and the convention
+\(\alpha=Na^{V-1}\), where \(a\) is the collision diameter. Fix \(r\)
+tagged labels. The comparison process consists of \(r\) independent
+stationary tagged linear Boltzmann processes with the same collision
+prefactor \(\alpha\). All path laws in this section are laws of
+velocities. The observation interval is \([0,T]\).
+
+For a finite signed measure \(\xi\) write \(\|\xi\|_{\mathrm{TV}}\) for
+its total variation norm. For a signed kernel \(F_s\) on phase space
+with values in measures on a standard Borel mark space, write
+\[
+ H_s=\frac12\sum_{i=1}^{s}|v_i|^2,\qquad
+ \|F_s\|_{s,\lambda}
+  =(2\pi)^{Vs/2}\operatorname*{ess\,sup}_{Z_s}
+              e^{\lambda H_s}\|F_s(Z_s,\cdot)\|_{\mathrm{TV}}.
+\]
+The scalar version of this norm is obtained by taking a one-point
+mark space. All integrals of kernels are weak integrals, defined by
+integration on measurable sets. We use the inequality
+\[
+ \left\|\int K(z,\cdot)\,dz\right\|_{\mathrm{TV}}
+ \leq \int\|K(z,\cdot)\|_{\mathrm{TV}}\,dz .
+\]
+
+\subsection{Appending observations}
+
+Choose any finite list of deterministic times in \([0,T]\). At each
+such time append the current velocities of the tagged labels to the
+mark. At intermediate times the mark contains the previous
+observations. The exact \(N\)-particle evolution between observations
+acts on the phase variables, leaving the mark unchanged. An
+observation acts by pushing forward the mark kernel under
+\(\mathfrak m\mapsto(\mathfrak m,(v_i)_{i=1}^r)\), a map that preserves
+total variation. It commutes with marginalization retaining the
+first \(r\) labels. In particular, the marginal of the marked measure
+on the phase variables is still the stationary positional hard-core
+measure times the equilibrium velocity law.
+
+Between observations the marked marginal satisfies the usual
+BBGKY Duhamel identity with signed kernels as coefficients. One
+justification is to test against products of bounded measurable
+functions of the individual marks. Appending a mark then becomes
+multiplication by a bounded phase function of the tagged labels.
+The scalar hierarchy gives the claimed identity between every two
+observations. A countable collection of products of indicators of
+rational rectangles determines finite signed measures on this mark
+space, so the exceptional set for the kernel identity can be taken
+independent of the tests. The analogous
+construction for the limiting hierarchy uses the independent
+tagged semigroup. For \(s\geq r\), adjoining \(s-r\) independent
+Maxwellian velocity variables gives its \(s\)-label kinetic marginal,
+because the spectator gain and loss terms acting on the product
+Maxwellian cancel. These arguments also apply to signed initial
+tilts bounded by a constant times equilibrium.
+
+At fixed interaction times the absolute collision expansion is
+estimated by transporting a scalar majorant for the kernel norm.
+Mark appendings have norm one. In the comparison of retained ideal
+and physical collision trees, the collision times, branches and
+tagged velocities coincide throughout each matched good trajectory.
+All the intervening mark appendings then agree exactly. Consequently
+the geometric comparison for truncated scalar trees, proved in
+Proposition~\ref{geom:comparison}, bounds the truncated kernel difference
+in total variation with the same constants. This argument does not
+depend on the number or locations of the observation times.
+
+\subsection{A dimension-explicit remainder bound}
+
+Put \(\theta=1/(8V)\) and \(B_V=16e\,|\mathbb S^{V-1}|\).
+Use the weighted norms above at exponents \(\lambda\geq 1-3\theta\).
+The absolute \(p\)-fold collision simplex operator \(Q_{s,s+p}(\ell)\),
+including its collision prefactors, satisfies
+\begin{equation}
+ \|\,|Q_{s,s+p}(\ell)|F_{s+p}\,\|_{s,\lambda-\theta}
+ \leq e^s(B_V\alpha\ell)^p\|F_{s+p}\|_{s+p,\lambda}.
+ \label{mark:norm}
+\end{equation}
+This applies to the physical and kinetic operators and with intervening
+mark appendings. It also applies if the deepest input depends on the
+last integration time, by taking its uniform weighted norm.
+
+To prove \eqref{mark:norm}, note that the finite particle
+prefactor per adjunction is at most \(\alpha\). With an input weight
+\(u\), the sum of the absolute gain and loss branches is bounded
+using the angular integral of \(|(w-v_i)\cdot\omega|\).
+It is at most
+\(|\mathbb S^{V-1}|\,|w-v_i|/\sqrt V\), by rotational invariance
+and Cauchy--Schwarz. For a loss \(\delta>0\) in the exponent, the
+one-event operator from \(k+1\) to \(k\) is thus bounded by
+\[
+ \alpha\,|\mathbb S^{V-1}|\,V^{-1/2}u^{-V/2}
+ \left(k\sqrt{V/u}+\sqrt{\frac{k}{e\delta}}\right).
+\]
+Here we used the normalized Gaussian integral in \(w\), the inequality
+\(\sum_i|v_i|\leq\sqrt{2kH_k}\) and
+\(\sup_{z\geq0}\sqrt{2kz}\,e^{-\delta z}=\sqrt{k/(e\delta)}\).
+Transport and velocity reflection preserve the sum of squared speeds
+on the carried particles. In a simplex of \(p>0\) events choose
+\(\delta=\theta/p\) at each event. Then \(k\leq s+p\),
+\(u\geq 1-4\theta\), \(u^{-V/2}\leq e\), and the one-event bound is
+at most \(16\alpha|\mathbb S^{V-1}|(s+p)\). The simplex has volume
+\(\ell^p/p!\), and \((s+p)^p/p!\leq e^{s+p}\). For \(p=0\), the
+estimate is free transport with a weaker output norm.
+
+Suppose the initial equilibrium and its observed evolutions satisfy
+\(\|F_s\|_{s,1-2\theta}\leq4^s\) for every order used below. This
+bound holds in the canonical case whenever \(N|B_a|\leq1/2\), by
+successive insertion of \(s\) positions. For the sphere ensemble an
+explicit sufficient condition is proved below. Define
+\[
+ A_0=\max\{1,B_V\alpha T\},\qquad
+ K=\max\{1,\lceil32eB_V\alpha T\rceil\}.
+\]
+Partition any interval \([0,t]\subset[0,T]\) into \(K\) equal
+pieces. In the \(j\)-th piece going backwards, retain fewer than
+\(n_j=A^j\) adjunctions, where \(A\geq2\) is an integer and
+\((4eA_0)^{1/(A-1)}\leq e\). At \(n_j\) adjunctions use the
+exact iterated Duhamel remainder. Its deepest coefficient is the
+time-dependent marginal at the last creation time. This uses one
+marginal at the cutoff order and imposes no estimates on all larger
+marginals. Among the retained terms and remainders, the largest needed
+order is at most \(r+A^{K+1}\).
+
+For a fixed prefix in the first \(j-1\) pieces, write \(s\) for
+its current order. Then \(s-r\leq A^j/(A-1)\). Apply
+\eqref{mark:norm} with \(\lambda=1-2\theta\) to the remainder
+in piece \(j\). Bound the earlier restricted prefix by the full
+absolute simplex operator at time at most \(T\), now with
+\(\lambda=1-3\theta\). Its weighted bound is at most
+\[
+ e^r(4e)^s A_0^{s-r}
+             \left(\frac{4B_V\alpha T}{K}\right)^{A^j}.
+\]
+There are at most \(A^{j(j-1)/2}\leq2^{A^j}\) prefixes.
+The resulting sum is bounded by
+\((4e^2)^r\sum_{j\geq1}4^{-A^j}\). The last embedding into
+total variation after integration of the \(r\) phase variables
+costs a factor \((1-4\theta)^{-Vr/2}\leq e^r\).
+Choose
+\begin{equation}
+ A=1+\left\lceil\max\left\{\log(4eA_0),
+          \frac{\log(8(4e^3)^r/\eta)}{\log 4}\right\}\right\rceil
+ \label{mark:schedule}
+\end{equation}
+for \(0<\eta<1\). The total contribution of the two remainders
+is then at most \(\eta\). In this calculation the partitions serve
+only to organize the collision simplices. Observation times may
+lie anywhere in the pieces.
+
+\subsection{From finite observations to the path law}
+
+For the parameters above, let \(\mathcal E_{\rm geom}\) denote the
+integrated retained-tree bound \eqref{geom:bound} from
+Proposition~\ref{geom:comparison}.
+
+\begin{theorem}\label{mark:transfer}
+Assume \(N|B_a|\leq1/2\), \(N>r+A^{K+1}\), and the geometric
+cutoff hypotheses \eqref{geom:small}, with a bound of at least
+\(A^{K+1}\) on the number of retained births. In the
+canonical ensemble,
+\begin{equation}
+ \bigl\|\operatorname{Law}(v_1(\cdot),\ldots,v_r(\cdot))
+                  -\operatorname{Law}(W_1(\cdot),\ldots,W_r(\cdot))
+   \bigr\|_{\mathrm{TV}}
+       \leq \eta+\mathcal E_{\rm geom}
+ \label{mark:path-comparison}
+\end{equation}
+on \(D([0,T],(\mathbb R^V)^r)\), with \(W_1,\ldots,W_r\) the
+kinetic velocity processes.
+\end{theorem}
+
+\begin{proof}
+The bound holds for each finite list of
+observations by the two preceding steps. Take a countable dense list
+of times including \(T\). Its observation sigma-fields increase to
+the Borel sigma-field of the càdlàg path space. For any bounded
+path test, conditional expectation under the average of the two
+path laws gives bounded tests measurable with respect to these finite
+sigma-fields, converging in \(L^1\) under both laws. Taking the
+supremum yields \eqref{mark:path-comparison}. This result also
+applies to the paths of fixed Cartesian projections, by contraction
+of total variation under measurable maps.
+\end{proof}
+
+\subsection{Exact momentum and energy}
+
+The same estimates can be applied directly to the sphere ensemble.
+Set \(D=V(N-1)\) and use the uniform law on the sphere of squared radius
+\(D\) in the zero-momentum subspace. Let \(M\) bound the orders in all
+retained and remainder terms, and take \(M\geq r+A^{K+1}\). Suppose
+\begin{equation}
+ VM+2\leq \frac{D}{4V}.
+ \label{mark:shell-orders}
+\end{equation}
+For \(m\leq M\) let \(k=Vm\) and write
+\[
+ B_m=(I_m-N^{-1}\mathbf 1\mathbf 1^{\mathsf T})\otimes I_V.
+\]
+The map taking the first \(m\) labels from the zero-momentum subspace
+has Gram matrix \(B_m\). After rescaling by \(B_m^{-1/2}\), its first
+\(k\) coordinates have the law of the orthogonal projection of the
+uniform sphere. The density of the \(m\)-label velocities is
+\begin{equation}
+ \rho_m(v)=
+ \frac{\Gamma(D/2)(\det B_m)^{-1/2}}
+      {\Gamma((D-k)/2)(\pi D)^{k/2}}
+       \left(1-\frac{|B_m^{-1/2}v|^2}{D}\right)_+^{(D-k-2)/2}.
+ \label{mark:shell-density}
+\end{equation}
+For example, the projection density follows by splitting a standard
+Gaussian in dimension \(D\) into its first \(k\) and last \(D-k\)
+coordinates, then using the independent squared radii and their
+Beta ratio. The remaining directional factors are uniform.
+
+The gamma ratio divided by \((D/2)^{k/2}\) is at most one. To see
+this, write \(\psi(x)=\mathbb E\log G_x\) for the logarithmic
+derivative of \(\Gamma\), where \(G_x\) is gamma of mean \(x\).
+Jensen gives \(\psi(x)\leq\log x\), which can be integrated between
+\((D-k)/2\) and \(D/2\). Moreover
+\(-\frac12\log\det B_m\leq Vm/N\) for \(m/N\leq1/2\).
+Since \(B_m^{-1}\succeq I\), \eqref{mark:shell-orders}
+and \(\log(1-x)\leq-x\) therefore give
+\[
+ (2\pi)^{Vm/2}\rho_m(v)
+       \leq e^{Vm/N} e^{-(1-2\theta)H_m}.
+\]
+Combining this with the spatial marginal bound \(2^m\) proves the
+required \(4^m\) equilibrium bound. The one-sided remainder in the
+pruning step is essential here. It uses only orders \(m\leq M\)
+with the displayed nonsingular velocity densities.
+
+Choose a velocity cutoff \(Q\) with \(Q^2\leq D/4\), independent
+of the geometric cutoff in \eqref{geom:small}.
+For \(|v|\leq Q\), the ratio to the product standard Gaussian
+density \(\gamma_V^{\otimes m}(v)\) satisfies
+\begin{equation}
+ \left|\log\frac{\rho_m(v)}{\gamma_V^{\otimes m}(v)}\right|
+ \leq \mathcal D_M(Q),\qquad
+ \mathcal D_M(Q)=
+ \frac{VM(VM+4)}{D}+\frac{VM}{N}
+ +\frac{MQ^2}{N}+\frac{(VM+2)Q^2+2Q^4}{D}.
+ \label{mark:shell-error}
+\end{equation}
+Indeed, \(\log y\geq1-y^{-1}\) and
+\(\mathbb E G_x^{-1}=1/(x-1)\) give
+\(\psi(x)\geq\log x-1/(x-1)\) for \(x>1\).
+Integrating the upper and lower bounds for \(\psi\) on the stated
+interval bounds the absolute logarithm of the normalized gamma
+ratio by \(k(k+4)/D\). On the energy cutoff,
+\[
+ 0\leq |B_m^{-1/2}v|^2-|v|^2\leq 2(m/N)|v|^2,\qquad
+ 0\leq |B_m^{-1/2}v|^2/D\leq 1/2.
+\]
+Using \(|\log(1-x)+x|\leq x^2\) on this interval in
+\eqref{mark:shell-density} gives the remaining terms of
+\eqref{mark:shell-error}.
+
+Under the hypotheses of Theorem~\ref{mark:transfer} and
+\eqref{mark:shell-orders}, the path bound \eqref{mark:path-comparison}
+holds for the sphere ensemble with the additional term
+\begin{equation}
+ \mathcal E_{\rm shell}
+ =e^{2r}M(2A_0)^M
+ \left[e^{\mathcal D_M(Q)}-1+
+       (1+e^{VM/N})e^{-\theta Q^2/2}\right].
+ \label{mark:shell-path-error}
+\end{equation}
+Compare the two retained physical expansions first. Their signed
+trees and mark appendings are identical, and their terminal
+densities differ only in the velocity factor. Apply
+\eqref{mark:shell-error} on \(|v|\leq Q\). On its complement,
+the separate equilibrium bounds give
+\[
+ (2\pi)^{Vm/2} e^{(1-3\theta)H_m}
+  |\rho_m(v)-\gamma_V^{\otimes m}(v)|
+ \leq(1+e^{VM/N})e^{-\theta Q^2/2}.
+\]
+The positional factor is at most \(2^m\). The sum over allowed
+time slices for fixed \(m\) is dominated by the single absolute
+simplex on \([0,T]\), since the different allocations of creation
+times to slices are disjoint. Inequality \eqref{mark:norm}, with
+input exponent \(1-3\theta\) and output exponent \(1-4\theta\),
+followed by integration of the root variables and summation, yields
+\eqref{mark:shell-path-error}. Proposition~\ref{geom:comparison} then
+compares the canonical retained physical expansion with the kinetic
+one. The two pruning remainders are those for the shell and kinetic
+laws. In the joint regime of Corollary~\ref{geom:joint}, take
+\(Q^2=D^{1/3}\). Then \(\mathcal E_{\rm shell}\) is smaller than
+every power of \(V^{-1}\) when
+\(\log(M+2)=O(V^2\log\log(V+3))\).
+
+The derivation can use smooth invariant densities before passing
+to the sphere. Take mixtures of spheres with momentum and
+energy in shrinking neighbourhoods of the prescribed values.
+For fixed \(N,V\) and \(m\leq M\), their projected densities
+are obtained from \eqref{mark:shell-density} by translations
+and constant dilations tending to the identity. They have uniformly
+bounded velocity support for fixed \(N,V\). Since the exponent in
+\eqref{mark:shell-density} is positive, the projected densities
+and their weighted norms converge uniformly. The strict slack
+between \(2^m e^{Vm/N}\) and \(4^m\) allows the same pruning bound.
+Under a coupling with the same positions and shell direction,
+the nearby flows differ by a common velocity shift and a constant
+rescaling of time and velocity. At every prescribed observation
+time their velocities converge almost surely, because stationary
+collision times have zero probability of equalling that prescribed
+time. Lower semicontinuity of total variation under weak convergence
+passes the finite-observation bound to the exact sphere law.
+The preceding countable-observation argument then gives the path bound.
+
+\section{Velocity and energy in the linear kinetic process}
+\label{kin:section}
+
+Let \(M_V\) be the standard Gaussian density on \(\R^V\) and use
+unnormalized surface area \(d\omega\). The reversible tagged generator
+is
+\[
+ (L_V F)(v)=\alpha\int M_V(w)\int_{\mathbb S^{V-1}}
+ (g\cdot\omega)_+\,[F(v-(g\cdot\omega)\omega)-F(v)]\,d\omega\,dw,
+ \qquad g=v-w .
+\]
+The elastic scattering map preserves the product Maxwell measure and
+interchanges the incoming and outgoing fluxes after reversal of the
+normal. This proves reversibility. We use the stationary realization
+with this kernel. Its mean collision intensity is \(V\) under
+\(\alpha\sigma_V=V\sqrt{\pi}\). In particular its number of jumps on
+a compact time interval has finite expectation.
+
+Define the energy fluctuation and velocity coordinate
+\[
+ R_V(v)=\frac{|v|^2-V}{\sqrt{2V}},\qquad f(v)=v_1.
+\]
+Set \(g=v-w\), \(h=v+w\), \(r=|g|\), \(b=\sqrt{2V}\), and
+\[
+ I_3=\int_{\mathbb S^{V-1}}(\omega_1)_+^3\,d\omega,\qquad
+ \gamma=\alpha I_3.
+\]
+Expectations with a subscript \(w\) integrate against the Maxwell
+bath. Under the product equilibrium measure \(g\) and \(h\) are
+independent with covariance \(2I\). If \(p\) is fixed, standard Gaussian
+moments give
+\begin{align}
+ \|r-b\|_p&=O_p(1),&
+ \|r^3-\E r^3\|_p&=O_p(V),&
+ \Big\|\frac{|h|^2}{2V}-1\Big\|_p&=O_p(V^{-1/2}).
+ \label{kin:moments}
+\end{align}
+For the first bound, divide \(|r^2-2V|\) by \(r+b\) and use the
+\(L^p\) bound \(O_p(\sqrt V)\) on a centered sum of \(V\) squared
+Gaussian coordinates. The other two follow from the same bound,
+H\"older's inequality, and \(\|r\|_p=O_p(\sqrt V)\).
+We will also use \(\|g\cdot h\|_p=O_p(\sqrt V)\), obtained by
+conditioning on \(g\). Angular integration and the consecutive
+Gaussian radial moment ratio yield
+\begin{equation}
+ \gamma=\frac{2V}{(V+1)\E r},\qquad
+ \gamma \E r^3=4V,\qquad
+ \gamma b=2+O(V^{-1}).
+ \label{kin:gamma}
+\end{equation}
+For the last equality, \(b-\E r=\E(r-b)^2/(2b)=O(V^{-1/2})\).
+
+\begin{theorem}[Joint kinetic path limit]\label{kin:ou}
+Fix \(k\). On every compact time interval as \(V\to\infty\),
+the stationary process \((v_1,\ldots,v_k,R_V(v))\) converges
+in the \(J_1\) topology to the stationary Ornstein--Uhlenbeck
+process in \(\mathbb R^{k+1}\)
+\[
+ dY=-2Y\,dt+2\,dB.
+\]
+The coordinates of \(Y\) are independent.
+\end{theorem}
+
+\begin{proof}
+At a collision write \(Z=g\cdot\omega>0\). The jumps are
+\(\Delta v=-Z\omega\) and \(\Delta R_V=-Z(h\cdot\omega)/\sqrt{2V}\).
+The drift vector has entries
+\[
+ b_i(v)=-\gamma\E_w[r g_i],\qquad
+ b_R(v)=-\frac{\gamma}{\sqrt{2V}}\E_w[r(g\cdot h)].
+\]
+Replacing \(r\) by \(b\) gives drifts \(-\gamma b\,v_i\) and
+\(-\gamma b\,R_V\). By conditional Jensen and
+\eqref{kin:moments}, for every fixed \(p\) the \(L^p(M_V)\)
+errors are \(O_p(V^{-1/2})\). For the energy entry this uses
+the Gaussian conditional moments of \(g\cdot h\).
+
+The raw instantaneous covariance entries follow from the angular
+tensor identity
+\[
+ \int_{\mathbb S^{V-1}}(g\cdot\omega)_+^3
+       \omega\otimes\omega\,d\omega
+ =\frac{I_3}{V+3}(r^3 I+3r\,g\otimes g).
+\]
+The eigenvalue along \(g\) is \(r^3 I_5\), where \(I_5/I_3=4/(V+3)\);
+the equal transverse eigenvalues are determined by the trace. Thus
+\begin{align*}
+ a_{ij}(v)&=\frac{\gamma}{V+3}\E_w[r^3\delta_{ij}+3r g_i g_j],\\
+ a_{iR}(v)&=\frac{\gamma}{(V+3)\sqrt{2V}}
+       \E_w[r^3h_i+3r g_i(g\cdot h)],\\
+ a_{RR}(v)&=\frac{\gamma}{2V(V+3)}
+       \E_w[r^3|h|^2+3r(g\cdot h)^2].
+\end{align*}
+The leading diagonal terms converge to \(4\) in \(L^2(M_V)\)
+with error \(O(V^{-1/2})\). For the radial entry use independence
+of \(g,h\) and \eqref{kin:moments} on
+\(r^3|h|^2/(2V)-\E r^3\). The mixed entries are
+\(O(V^{-1/2})\) in \(L^2\), as are the remaining errors, by
+conditional Jensen and the same moments.
+
+Under equilibrium collision sampling, the normal is uniform,
+\(h\cdot\omega\) is \(N(0,2)\), and \(Z\) has density
+\(\frac12 z e^{-z^2/4}\) on \(z>0\), independent of the normal
+and \(h\cdot\omega\). Thus \(\E Z^4=32\). The mean sum of fourth
+powers of projected jumps per unit time is \(O_k(V^{-1})\):
+the Cartesian contribution is
+\(32k(k+2)/(V+2)\), and the energy contribution is \(96/V\).
+The cubic-jump contribution in the Taylor formula for a smooth
+bounded test is \(O_k(V^{-1/2})\), by Cauchy--Schwarz between
+the second and fourth jump compensators.
+
+For completeness, the drift and compensated-jump martingale
+decomposition gives compact containment by their stationary
+\(L^2\) bounds and the maximal martingale inequality. For an
+interval of length at most \(\delta\) after a bounded stopping
+time, the expected accumulated bracket is bounded by
+\(\sqrt\delta\bigl(\E\int_0^{T+1}(\Tr a)^2\,dt\bigr)^{1/2}\).
+The drift increments have the analogous bound. These estimates
+give tightness, and the fourth jump estimate makes every limit
+continuous. The integrated generator errors for smooth
+compactly supported tests vanish in expectation by stationarity.
+The limiting martingale problem is that for
+\(2\Delta-2y\cdot\nabla\), which has the unique OU solution.
+At time zero, the first \(k\) Gaussian coordinates and the
+normalized contribution of the last \(V-k\) squared coordinates
+are independent, and the latter converges to a standard Gaussian
+by the central limit theorem. The first \(k\) coordinates contribute
+\(o(1)\) to \(R_V\). This determines the limiting initial law.
+\end{proof}
+
+\begin{theorem}[First correction to the velocity correlation]
+\label{kin:correction}
+Let \(c_V(s)=\langle f,e^{s L_V/2}f\rangle_{L^2(M_V)}\).
+Uniformly for \(s\ge0\),
+\begin{equation}
+ c_V(s)=e^{-s}+\frac{e^{-s}}{8V}(s-1+e^{-s})+O(V^{-3/2}).
+ \label{kin:expansion}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(A=L_V/2\), \(D=(A+I)f\), and \(F=fR_V\).
+The equilibrium flux computation gives \(\langle f,Af\rangle=-1\):
+the collision-weighted squared full velocity jump is \(4\),
+the per-coordinate fraction is \(1/V\), and the collision
+intensity is \(V\). The Dirichlet form introduces a factor \(1/2\)
+and the clock introduces another \(1/2\).
+Taylor's identity
+\[
+ \left|\sqrt{x}-1-\frac{x-1}{2}\right|\le\frac12(x-1)^2,
+ \qquad x\ge0,
+\]
+applied with \(x=r^2/(2V)\), gives
+\[
+ \E_w[(r^2-2V)g_1]=(|v|^2-V+2)f(v),\qquad
+ D=-\frac{1}{2\sqrt{2V}}F+O_{L^2}(V^{-1}).
+\]
+For the remainder, conditional Jensen bounds the squared norm
+by a Gaussian moment of \((r^2-2V)^2g_1/V^2\), whose
+\(L^2\) norm is \(O(V^{-1})\). This moment follows by
+H\"older from the eighth moment of the centered chi-square
+and the fourth moment of \(g_1\). The \(O(V^{-1})\) scalar error
+in \(\gamma b/2\) has the same size.
+The jump product rule and the drift and mixed-bracket bounds
+proved above give
+\[
+ \|(A+2I)F\|_2=O(V^{-1/2}).
+\]
+This uses the drift bounds in \(L^4\) and the bounded Gaussian
+\(L^4\) norms of \(f\) and \(R_V\). All of the polynomials
+used here belong to the \(L^2\) generator domain: multiply them
+by smooth cutoffs, then pass to the limit in the function and
+generator using polynomial majorants and Gaussian moments.
+By contraction and Duhamel,
+\[
+ \sup_{r\ge0}\|e^{rA}F-e^{-2r}F\|_2=O(V^{-1/2}).
+\]
+Moreover \(\|F\|_2^2=1+4/V\), by decomposing the centered
+squared norm into its first coordinate and the other coordinates.
+Together these estimates yield
+\[
+ \langle D,e^{rA}D\rangle
+     =\frac{1}{8V}e^{-2r}+O(V^{-3/2})
+     \quad\text{uniformly in }r\ge0.
+\]
+The spectral formula for \(A\) yields
+\(c_V''+2c_V'+c_V=\langle D,e^{sA}D\rangle\) with
+\(c_V(0)=1\) and \(c_V'(0)=-1\). Two derivatives are justified
+by \(f\) being in the generator domain. Convolution against
+\(s e^{-s}\mathbf1_{s\ge0}\) then yields \eqref{kin:expansion}.
+The convolution kernel has mass one, so the error is uniform.
+\end{proof}
+
+\section{Transfer to deterministic trajectories}\label{trans:section}
+
+The marked comparison of Theorem~\ref{mark:transfer}, with
+the bounds in Section~\ref{geom:section}, gives the first
+assertion of Theorem~\ref{main:paths}. The additional term
+\eqref{mark:shell-path-error} gives its shell version.
+The marked total variation
+bound is particularly useful here because the radial coordinate
+depends on all \(V\) velocity components. Applying the joint
+velocity--energy projection is a measurable map of the
+tagged paths and contracts total variation. Theorem~\ref{kin:ou}
+then gives the claimed joint weak limit before centering.
+
+The centered and uncentered projected velocity paths differ by
+a time-constant vector of expected squared norm \(k/N\).
+By the just-established radial path limit,
+\(\sup_{t\le T}|v_i(t)|^2=V+O_{\mathbb P}(\sqrt V)\) for every
+fixed \(T\) and fixed tag. The energy difference upon subtracting
+\(\bar v=N^{-1}\sum_i v_i\) is therefore bounded in probability
+by
+\[
+ \frac{2|\bar v|\sup_{t\le T}|v_i(t)|+|\bar v|^2}{\sqrt{2V}}
+       = O_{\mathbb P}(\sqrt{V/N}).
+\]
+Here \(\E|\bar v|^2=V/N\). The shell velocities have zero common
+mean by definition, so their projected weak limit follows directly
+from the shell path comparison.
+This proves Theorem~\ref{main:paths}.
+
+To prove Theorem~\ref{main:acf}, first truncate a single coordinate
+at \(R=\sqrt{c\log(V+1)}\). Stationarity and the Maxwell marginals
+bound truncation errors by \(O(V^{-2})\) for sufficiently large
+\(c\). The bounded two-time velocity product can be compared by
+the path total variation bound, with an error
+\(O(R^2 V^{-L})\) uniform on \([0,V]\). Coordinate permutation
+symmetry identifies the one-coordinate correlation with the
+normalized dot product. Momentum conservation yields
+\[
+ C^0_{N,V}(t)=\frac{N C_{N,V}(t)-1}{N-1},
+\]
+where \(C_{N,V}\) is the uncentered correlation. Apply
+Theorem~\ref{kin:correction} at \(s=2t\) to get \eqref{main:acf:eq}.
+At \(t=1/2\), the correction equals \(e^{-2}/(8V)\), and
+the derivative of the leading curve is \(-2e^{-1}\).
+The correlation is continuous: there is almost surely no collision
+at a prescribed time, and stationarity and Gaussian fourth moments
+give uniform integrability of the two-time product. Uniform error
+control brackets the first crossing by points
+at \(O(V^{-3/2})\) from the displayed expansion of \(t_e\).
+For the lower bracket, the approximating curve has negative
+derivative throughout a fixed neighborhood of \(1/2\), and
+the leading exponential is separated from the level earlier.
+Finally the equilibrium contact flux rate is
+\(V(1+O(a+N^{-1}))\). To obtain this, multiply the Maxwell
+incoming flux by the labeled spatial pair density at contact,
+using the partition and excluded-volume comparison in
+Section~\ref{geom:section}. The factor \((N-1)/N\)
+accounts for the number of possible partners.
+
+On the shell the two-time comparison follows from the shell path
+bound and the same truncation. Each coordinate has variance
+\(1-1/N\) and a uniformly bounded exponential square moment.
+Indeed, it is distributed as \(\sqrt{1-1/N}\) times a coordinate
+of a uniform sphere of radius \(\sqrt D\) in dimension \(D=V(N-1)\).
+Its density is bounded by \(C e^{-x^2/4}\) for \(D\geq6\), by the
+one-coordinate form of \eqref{mark:shell-density}.
+There is therefore a uniform \(O(V^{-2})\) truncation error after
+enlarging \(c\). The factor \((1-1/N)^{-1}\) in the normalized
+correlation changes the expansion by \(O(N^{-1})\).
+At contact the relative normal speed is distributed as \(\sqrt{2}\)
+times a coordinate of the radius-\(\sqrt D\) sphere. Its incoming
+positive mean is
+\(\sqrt{D/(2\pi)}\,\Gamma(D/2)/\Gamma((D+1)/2)\).
+The gamma ratio asymptotic changes the Maxwell incoming mean by a
+relative \(O(D^{-1})\) and gives the same collision-unit expansion.
+
+A bounded continuous weight on the initial observed coordinates
+can also be included. Weight the canonical equilibrium measure
+by this function, normalized to have expectation one. The
+uncentered path comparison applies to weighted laws by the
+contraction of total variation under bounded multiplication.
+The convergence to continuous OU paths identifies the limiting
+weight at time zero. Thus the limit permits nonstationary
+tag initial laws of this form while the background is the
+Maxwell equilibrium bath.
+
+
+\section{The collision clock at high dimension}
+\label{newclock:section}
+
+The normalization \eqref{sec:scale} sets the mean number of collisions
+per unit kinetic time equal to \(V\). The actual number of collisions
+still depends on the speed of the tagged sphere. Its fluctuations can
+be read directly from the velocity path. Write \(J_V(t)\) for the
+number of jumps on \((0,t]\) of a stationary linear Boltzmann path and
+\[
+ Z_V(t)=\frac{J_V(t)-Vt}{\sqrt V},\qquad
+ \beta_*=\frac{1}{2\sqrt 2}.
+\]
+For a microscopic tag, count the jumps of its full velocity, using the
+same centering and scaling. A collision changes the velocity except
+at grazing contact, which has zero probability under the equilibrium
+initial laws considered here. Subtracting the conserved mean velocity
+also leaves the collision times unchanged.
+
+\begin{theorem}[Collision clock and its inverse]
+\label{newclock:limit}
+For the stationary kinetic process and fixed \(k\), the process
+\[
+ (v_1,\ldots,v_k,R_V(v),Z_V)
+\]
+converges on compact time intervals in the \(J_1\) topology. Denote
+the first \(k\) limiting coordinates by \(U_1,\ldots,U_k\) and the
+last two by \(R,Z\). The coordinates \(U_1,\ldots,U_k,R\) are the
+independent stationary Ornstein--Uhlenbeck processes of
+Theorem~\ref{kin:ou}, and
+\begin{equation}\label{newclock:gaussian}
+ Z(t)=B_0(t)+\beta_*\int_0^t R(u)\,du ,
+\end{equation}
+where \(B_0\) is independent of all Ornstein--Uhlenbeck paths.
+
+For every fixed number of microscopic tags the same convergence holds
+jointly, with independent copies of the limit, under the assumptions of
+Theorem~\ref{main:paths}. This includes the momentum--energy shell.
+In both settings, if \(\tau_V(s)\) denotes the time of the
+\(\lfloor Vs\rfloor\)-th collision, with the zeroth collision assigned
+time zero, then
+\[
+ \sqrt V\bigl(\tau_V(s)-s\bigr)\ \Longrightarrow\ -Z(s)
+\]
+jointly with the projected variables on each fixed compact interval
+in the parameter \(s\). On \(s\in[0,S]\), ranks not observed by
+time \(S+1\) can be given time \(S+1\); the probability of this
+censoring tends to zero.
+\end{theorem}
+
+\begin{proof}
+The collision intensity at velocity \(v\) is
+\[
+ \lambda_V(v)=\alpha I_1\,\E_w|v-w|,
+ \qquad I_1=\int_{\mathbb S^{V-1}}(\omega_1)_+\,d\omega .
+\]
+Use the definitions \(r=|v-w|\) and \(b=\sqrt{2V}\) from
+Section~\ref{kin:section}. Since \(\E\lambda_V=V\),
+\(\lambda_V/V=\E_w r/\E r\). For \(\delta=r^2-2V\) one has
+\[
+ \left|\frac{r}{b}-1-\frac{\delta}{4V}\right|
+ \leq \frac{\delta^2}{8V^2},\qquad
+ \E_w\delta=|v|^2-V .
+\]
+In the product Gaussian law, \(\|\delta\|_{2p}=O_p(\sqrt V)\)
+for each fixed \(p\geq 1\). Conditional Jensen therefore bounds
+the remainder in \(\E_w r/b\) by \(O_{L^p(M_V)}(V^{-1})\).
+Averaging this expansion gives \(\E r/b=1+O(V^{-1})\).
+It follows that
+\begin{equation}\label{newclock:intensity}
+ \frac{\lambda_V-V}{\sqrt V}
+       =\beta_* R_V+O_{L^p(M_V)}(V^{-1/2}),\qquad
+ \frac{\lambda_V}{V}=1+O_{L^p(M_V)}(V^{-1/2}) .
+\end{equation}
+
+The compensated counting martingale is
+\(M_J(t)=J_V(t)-\int_0^t\lambda_V(v(u))\,du\).
+Its normalized bracket has density \(\lambda_V/V\).
+Let \(Y\) be any one of the projected Cartesian or energy
+coordinates and \(M_Y\) its compensated martingale. The
+predictable cross-bracket density of \(M_J/\sqrt V\) and
+\(M_Y\) is \((L_VY)/\sqrt V\), because the count increment
+at every jump of \(Y\) is one. The drift estimates in the proof
+of Theorem~\ref{kin:ou} bound these cross-bracket densities by
+\(O_{L^2(M_V)}(V^{-1/2})\). The mean sum of fourth powers
+of the jumps of \(M_J/\sqrt V\) per unit time is \(1/V\).
+
+These estimates give tightness of the joint process by the
+martingale increment criterion used in Theorem~\ref{kin:ou}.
+In particular the count drift has bounded stationary \(L^2\) norm
+by \eqref{newclock:intensity}, and its bracket density has
+bounded \(L^2\) norm. The fourth jump bounds make all limits
+continuous. The same Taylor expansion of the jump generator as
+in that theorem now gives, on smooth compactly supported tests,
+the limiting generator
+\[
+ 2\Delta_{u,\rho}-2(u,\rho)\cdot\nabla_{u,\rho}
+ +\frac12\partial_{zz}+\beta_*\rho\,\partial_z.
+\]
+The fourth jump bounds and uniformly bounded second compensators
+control the integrated cubic remainders. The coefficient errors
+vanish in time integral in \(L^1\) by stationarity. The joint
+initial law follows from the Gaussian limit in
+Theorem~\ref{kin:ou} and \(Z_V(0)=0\). The displayed generator
+has a unique diffusion law, given by the independent Brownian
+drivers and \eqref{newclock:gaussian}. This proves the kinetic
+convergence.
+
+The count of nonzero jumps on \((0,t]\) is measurable on
+c\`adl\`ag paths. On the piecewise-constant velocity paths here,
+with finitely many jumps on compact intervals, at each evaluation time it is recovered by counting increments
+larger than \(1/m\) over successively finer partitions, then
+letting \(m\) increase. The Borel sigma field of the
+c\`adl\`ag path space is generated by a countable family of
+evaluation times. Thus the full count path, together with the
+projected velocity path, can be pushed forward from the law in
+Theorem~\ref{main:paths}. Total variation contracts under this
+pushforward. The independent kinetic path limits give the claims
+for several tags. The center-of-mass correction of
+Theorem~\ref{main:paths} tends to zero on fixed time intervals
+in the projected variables, and adds no change to the count.
+
+Fix \(S>0\). The functional limit on \([0,S+1]\) implies
+\(\sup_{t\leq S+1}|J_V(t)-Vt|/V=O_{\mathbb P}(V^{-1/2})\).
+With probability tending to one, all the collision times with
+rank at most \(\lfloor VS\rfloor\) are then in \([0,S+1]\).
+On this event, the monotonic count and its unit jumps give
+\[
+ \sqrt V(\tau_V(s)-s)
+    =-Z_V(\tau_V(s))+\frac{\lfloor Vs\rfloor-Vs}{\sqrt V}.
+\]
+The same identity proves
+\(\sup_{s\leq S}|\tau_V(s)-s|=O_{\mathbb P}(V^{-1/2})\).
+Tightness of \(Z_V\) with continuous limits implies that
+\(\sup_{s\leq S}|Z_V(\tau_V(s))-Z_V(s)|\) tends to zero in
+probability. This proves the inverse-clock convergence.
+\end{proof}
+
+The limiting clock has stationary increments, with its variance
+and its covariance with the tag's energy given by
+\begin{align}
+ \operatorname{Var} Z(t)
+ &=t+\frac18\left(t-\frac{1-e^{-2t}}2\right),
+ \label{newclock:variance}\\
+ \operatorname{Cov}(Z(t),R(t))
+ &=\frac{1-e^{-2t}}{4\sqrt 2}.
+ \label{newclock:cross}
+\end{align}
+Indeed the stationary energy covariance is
+\(\E[R(u)R(v)]=e^{-2|u-v|}\). Integrating it once gives
+\eqref{newclock:cross} and integrating twice gives the added
+variance in \eqref{newclock:variance}. The integrated energy
+term accounts for the deviation of the clock variance from
+the variance \(t\) of \(B_0\).
+
+\begin{proposition}[Clock concentration on growing intervals]
+\label{newclock:long}
+For \(0<T\leq V\) the stationary kinetic count has
+\[
+ \E\sup_{0\leq t\leq T}|J_V(t)-Vt|^2\leq C VT .
+\]
+Consequently, for a fixed set of \(r\) microscopic tags with
+counts \(J^{(j)}_{N,V}\), the assumptions of
+Theorem~\ref{main:paths} give, for \(u>0\),
+\[
+ \mathbb P\!\left(
+   \max_{j\leq r}\sup_{0\leq t\leq T}|J^{(j)}_{N,V}(t)-Vt|
+           >u\sqrt{VT}\right)
+ \leq \frac{Cr}{u^2}+O_{r,L}(V^{-L})
+\]
+for every fixed \(L>0\), uniformly in \(T\in(0,V]\).
+\end{proposition}
+
+\begin{proof}
+Write \(R(t)=R_V(v(t))\) in this proof. By
+\eqref{newclock:intensity} and the radial drift estimate in
+Theorem~\ref{kin:ou}, the stationary \(L^2\) errors in
+\((\lambda_V-V)/\sqrt V=\beta_*R+e\) and
+\(L_VR=-2R+d\) are both \(O(V^{-1/2})\).
+The radial martingale \(M_R\) therefore gives the identity
+\[
+ Z_V(t)=\frac{M_J(t)}{\sqrt V}+\frac{\beta_*}{2}M_R(t)
+  -\frac{\beta_*}{2}(R(t)-R(0))
+  +\int_0^t\bigl(e(v(u))+\tfrac{\beta_*}{2}d(v(u))\bigr)\,du .
+\]
+The bracket and maximal inequalities give squared \(L^2\) maximal
+bounds \(CT\) for both martingale terms. By stationarity and
+Cauchy--Schwarz, the last integral has squared \(L^2\) maximal
+bound \(CT^2/V\). On any unit interval, the radial drift and
+bracket bounds and the stationary second moment of \(R\) give
+\(\E\sup|R|^2\leq C\). Summing the unit-interval bounds gives
+\(\E\sup_{t\leq T}|R(t)-R(0)|^2\leq C(1+T)\).
+For \(1\leq T\leq V\), combining the four bounds gives
+\(\E\sup_{t\leq T}|Z_V(t)|^2\leq CT\).
+For \(0<T\leq1\), write \(Z_V=M_J/\sqrt V+
+\int_0^\cdot ((\lambda_V-V)/\sqrt V)\,du\); the stationary
+\(L^2\) bound of the integrand gives \(C(T+T^2)\leq CT\).
+This proves the claimed moment bound. Chebyshev's inequality and
+the union bound control the corresponding kinetic event for
+\(r\) copies. The microscopic event is a bounded test of the full
+velocity paths, so the transfer uses total variation directly.
+\end{proof}
+
+\section{The Green--Kubo integral and centered displacement}
+\label{diff:section}
+
+The first correction to the velocity autocorrelation also
+determines its integral. To integrate the correction with
+the precision of Theorem~\ref{kin:correction}, we obtain a
+remainder that decays exponentially in time. This uses a
+spectral gap uniform in dimension for the velocity generator.
+
+\begin{lemma}[A uniform kinetic spectral gap]\label{diff:gap}
+Let \(M_V\) be the standard Gaussian probability measure and
+\(L_V\) the tagged velocity generator in Section~\ref{kin:section}.
+There is a numerical \(\lambda_*>0\) such that
+\[
+ -\langle h,L_Vh\rangle_{L^2(M_V)}
+ \geq \lambda_*\operatorname{Var}_{M_V} h
+\]
+for all \(V\geq2\) and every \(h\) in its form domain.
+\end{lemma}
+
+\begin{proof}
+Let \(\gamma\) be the standard one-dimensional Gaussian.
+Fix \(b=1/4\). For any \(p,q\in\R\) the set
+\[
+ E_{p,q}=\{z:\ |z-p|\geq b,\ |z-q|\geq b\}
+\]
+has \(\gamma\)-measure at least \(1-4b/\sqrt{2\pi}>1/2\).
+For a real \(g\) on the line and a pair \(|p-q|<b\),
+the squared triangle inequality and averaging over \(E_{p,q}\)
+give
+\[
+ |g(p)-g(q)|^2
+ \leq 4\int_{E_{p,q}}
+      (|g(p)-g(z)|^2+|g(q)-g(z)|^2)\,d\gamma(z).
+\]
+Put \(I(g)=\iint|p-q||g(p)-g(q)|^2\,d\gamma(p)d\gamma(q)\).
+Integrating the last inequality over the near pairs
+costs at most \(8I(g)/b\). The complementary pairs
+contribute at most \(I(g)/b\). Hence
+\begin{equation}\label{diff:line}
+ I(g)\geq \frac{2b}{9}\operatorname{Var}_{\gamma}g .
+\end{equation}
+
+At a fixed collision normal \(\omega\), the tagged particle
+keeps its tangential velocity \(y\), while its normal
+velocity \(p\) is replaced by the bath normal velocity \(q\).
+The product Maxwell measure factors into the independent
+normal velocities and the tangential Gaussian.
+By symmetry in \(p,q\), the incoming flux factor
+\((p-q)_+\) in the Dirichlet form contributes \(|p-q|/2\).
+With \(d\bar\omega=d\omega/\sigma_V\) and Gaussian
+\(M_{\omega^\perp}\) on the orthogonal complement, we obtain
+\[
+ -\langle h,L_V h\rangle =
+ \frac{\alpha\sigma_V}{4}\int \int_{\omega^\perp}
+     I\bigl(p\mapsto h(y+p\omega)\bigr)
+     \,dM_{\omega^\perp}(y)\,d\bar\omega .
+\]
+The Gaussian Efron--Stein inequality in any orthonormal
+basis bounds \(\operatorname{Var}_{M_V}h\) above by the sum
+of conditional variances obtained by varying one coordinate.
+Averaging the basis over rotations, this sum is \(V\) times
+the averaged conditional variance in direction \(\omega\).
+Now use \eqref{diff:line} and
+\(\alpha\sigma_V=V\sqrt{\pi}\), which proves the claim
+with \(\lambda_*=\sqrt{\pi}\,b/18\).
+The argument integrates nonnegative forms and thus applies
+also to the closure of the generator form.
+\end{proof}
+
+\begin{theorem}[Integrated correlation]\label{diff:main}
+For the kinetic velocity \(W(t)\) in physical time,
+write \(C_V(t)=\E[W_1(t)W_1(0)]\). For some numerical
+\(\kappa>0\),
+\begin{equation}\label{diff:weighted}
+ C_V(t)=e^{-2t}+\frac{e^{-2t}}{8V}(2t-1+e^{-2t})
+             +O(V^{-3/2}e^{-\kappa t}),\qquad t\geq0.
+\end{equation}
+Consequently
+\begin{align}
+ \int_0^\infty C_V(t)\,dt
+      &=\frac12+\frac1{32V}+O(V^{-3/2}),\label{diff:int}\\
+ \int_0^\infty t C_V(t)\,dt
+      &=\frac14+\frac5{128V}+O(V^{-3/2}).\label{diff:first}
+\end{align}
+For the torus hard-sphere system and either equilibrium law of
+Theorem~\ref{main:paths}, the finite-window integral satisfies
+\begin{equation}\label{diff:finite}
+ \int_0^T C^0_{N,V}(t)\,dt
+     =\frac12+\frac1{32V}+O(V^{-3/2}+e^{-\kappa T}),
+          \qquad 1\leq T\leq V ,
+\end{equation}
+under \eqref{sec:scale} and its joint growth condition.
+\end{theorem}
+
+\begin{proof}
+Use kinetic time \(s=2t\) and the functions \(A,D,F\) of
+the proof of Theorem~\ref{kin:correction}. All three of
+\(f=v_1,D,F\) have mean zero. For \(D\) this follows from
+invariance and for \(F\) from oddness. Lemma~\ref{diff:gap}
+gives exponential semigroup contraction on each of them
+at rate \(\lambda_*/2\) for \(A=L_V/2\).
+The bounds
+\[
+ D=-\frac{F}{2\sqrt{2V}}+O_{L^2}(V^{-1}),
+ \qquad \|(A+2I)F\|_2=O(V^{-1/2})
+\]
+then yield
+\[
+ \|e^{sA}F-e^{-2s}F\|_2
+ \leq C V^{-1/2}\int_0^s e^{-(s-u)\lambda_*/2} e^{-2u}\,du .
+\]
+Choose \(\lambda_0<\min(1,\lambda_*/2)\). The last
+integral is \(O(e^{-\lambda_0 s})\), also uniformly at
+\(s=0\). Expanding \(\langle D,e^{sA}D\rangle\) and using
+the gap on the mean-zero remainder in \(D\) gives
+\[
+ \left|\langle D,e^{sA}D\rangle-\frac{e^{-2s}}{8V}\right|
+ \leq C V^{-3/2}e^{-\lambda_0s}.
+\]
+Solve the scalar equation for \(c_V\) using the kernel
+\(s e^{-s}\) on positive time, as in
+Theorem~\ref{kin:correction}. Its convolution against
+\(e^{-\lambda_0s}\) is bounded by \(C e^{-\lambda_0 s}\).
+This proves \eqref{diff:weighted}; elementary exponential
+integration gives \eqref{diff:int}--\eqref{diff:first}.
+
+For the microscopic comparison, take a clipped two-time
+product at coordinate cutoff \(R=\sqrt{c_L\log(V+1)}\).
+Gaussian tails in canonical equilibrium, and the uniform
+one-coordinate Gaussian tail on the sphere established in
+Section~\ref{trans:section}, make the clipping error
+\(O_L(V^{-L})\) for every fixed \(L\) by increasing \(c_L\).
+Use the full tagged TV bound for the clipped product,
+also with an arbitrarily large power. The normalization
+and the removal of the conserved center-of-mass velocity
+cost \(O(N^{-1})\). In particular,
+\[
+ \sup_{0\le t\le V}|C^0_{N,V}(t)-C_V(t)|=O_L(V^{-L}).
+\]
+The integrated microscopic error on a window of length at
+most \(V\) is therefore \(O(V^{-3/2})\) by taking \(L>3\).
+The omitted kinetic integral from \(T\) to infinity
+is \(O(e^{-\kappa T})\) by \eqref{diff:weighted},
+giving \eqref{diff:finite}.
+\end{proof}
+
+\begin{corollary}[Second moment of the integrated velocity]\label{diff:disp}
+Let \(Y(T)=\int_0^T U_1(s)\,ds\) be the centered displacement of
+the first tagged particle, with its path lifted continuously
+from the torus. Uniformly for \(1\leq T\leq V\) in the same
+joint regime,
+\[
+ \frac{\E|Y(T)|^2}{V(1-1/N)}
+ = T-\frac12+\frac1V\left(\frac{T}{16}-\frac5{64}\right)
+    +O\bigl((1+T)V^{-3/2}+(1+T)e^{-\kappa T}\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Stationarity gives the exact one-coordinate identity and, hence,
+its normalized vector version
+\[
+ \frac{\E|Y(T)|^2}{V(1-1/N)}
+        =2\int_0^T(T-t)C^0_{N,V}(t)\,dt .
+\]
+Replacing the microscopic integrand by \(C_V(t)\) costs
+\(O_L(T^2 V^{-L})\). Extend the kinetic integral to infinity
+at cost \(O((1+T)e^{-\kappa T})\). Apply
+\eqref{diff:int}--\eqref{diff:first}, then use \(T\leq V\)
+and choose \(L>3\) for the remaining microscopic error.
+\end{proof}
+
+\section{Conserved-score responses away from equilibrium}
+\label{resp:section}
+
+This section treats the fully interacting hard-sphere gas in the whole
+space \(\R^d\), \(d\geq2\). The initial velocity distribution is
+Maxwellian, while the spatial density may be inhomogeneous. The
+conclusions concern the component of the microscopic fluctuation that
+is its orthogonal projection onto total momentum and a centered total
+energy score. This component has a Gaussian process limit throughout
+every regular kinetic interval. The argument uses the one-particle
+conclusion of the Deng--Hani--Ma theorem \cite{DHM} and exact mechanical
+symmetries.
+
+\subsection{Ensemble and deterministic input}
+
+Let \(\theta>0\), put
+\[
+ M_\theta(v)=(2\pi\theta)^{-d/2}
+                \exp\!\left(-\frac{|v|^2}{2\theta}\right),
+ \qquad f_0(x,v)=\rho(x)M_\theta(v),
+ \qquad \mu=\varepsilon^{-(d-1)}.
+\]
+Assume that \(\rho\geq0\) is a continuously differentiable probability
+density satisfying
+\begin{equation}\label{resp:rho}
+ \sum_{k\in\mathbb Z^d}
+    \sup_{|x-k|\leq1}\bigl(\rho(x)+|\nabla\rho(x)|\bigr)<\infty .
+\end{equation}
+The grand-canonical initial law assigns density
+\[
+ \frac{1}{\mathcal Z_\varepsilon}
+ \frac{\mu^N}{N!}\,
+ \mathbf 1_{\{|x_i-x_j|>\varepsilon,\ i\ne j\}}
+       \prod_{i=1}^N\rho(x_i)M_\theta(v_i)
+\]
+on the component with \(N\) particles. The dynamics are the ordinary
+elastic hard-sphere dynamics. The empirical measure and its exact
+mean are
+\[
+ \pi_t^\varepsilon=\frac1\mu
+       \sum_{i=1}^N\delta_{(x_i(t),v_i(t))},
+ \qquad m_t^\varepsilon=\E\pi_t^\varepsilon,\qquad
+ n_\varepsilon=\frac{\E N}{\mu}.
+\]
+The letter \(N\) denotes the random particle number in this section.
+
+Fix \(T<T_1\). Assume that the classical Boltzmann solution with
+initial datum \(f_0\) exists on \([0,T_1]\) and satisfies the
+Gaussian bound and the regularity hypotheses of Theorem~1 of
+Deng--Hani--Ma. By that theorem there is \(q>0\) such that
+\begin{equation}\label{resp:DHM}
+ \sup_{0\leq t\leq T_1}
+       \|m_t^\varepsilon-f_t(x,v)\,dx\,dv\|_{\mathrm{TV}}
+       \leq\varepsilon^q
+\end{equation}
+for sufficiently small \(\varepsilon\).
+Condition \eqref{resp:rho}, with any sufficiently small Gaussian
+weight, supplies their initial spatial summability hypothesis.
+The constants below may depend on the fixed profile and the
+observation interval.
+
+We use the centered spatial observation and centered phase-space
+time primitive
+\begin{align}
+ Y_t^\varepsilon(\psi)
+   &=\sqrt\mu\left(\pi_t^\varepsilon(\psi(x))
+                         -m_t^\varepsilon(\psi(x))\right),\notag\\
+ J_t^\varepsilon(\phi)
+   &=\sqrt\mu\int_0^t
+          \left(\pi_s^\varepsilon(\phi)-m_s^\varepsilon(\phi)\right)\,ds .
+ \label{resp:observations}
+\end{align}
+Here \(\psi\) and \(\phi\) are smooth compactly supported tests.
+Write \(X^\varepsilon=(Y^\varepsilon,J^\varepsilon)\).
+
+The initial scores are
+\begin{equation}\label{resp:scores}
+ P^\varepsilon=\frac1{\sqrt\mu}\sum_{i=1}^N v_i(0),\qquad
+ H^\varepsilon=\frac1{\sqrt\mu}
+                  \sum_{i=1}^N(|v_i(0)|^2-d\theta).
+\end{equation}
+Both quantities are conserved along each microscopic trajectory.
+Subtracting \(d\theta N\) in the second definition commutes with
+the dynamics, since the particle number is conserved.
+
+\subsection{Exact score identities}
+
+For a deterministic finite measure \(m_t\) on phase space, define
+the response paths \(B_m u\), \(u\in\R^d\), and \(D_m\) by
+\begin{align}
+ (B_m u)^Y_t(\psi)
+    &=t\,m_t(u\cdot\nabla_x\psi),&
+ (D_m)^Y_t(\psi)
+    &=t\,m_t(v\cdot\nabla_x\psi), \label{resp:spatial-responses}\\
+ (B_m u)^J_t(\phi)
+    &=\int_0^t
+         m_s\bigl(u\cdot(s\nabla_x+\nabla_v)\phi\bigr)\,ds,
+ \label{resp:boost-response}\\
+ (D_m)^J_t(\phi)
+    &=t\,m_t(\phi)
+           +\int_0^t m_s\bigl((v\cdot\nabla_v-1)\phi\bigr)\,ds .
+ \label{resp:dilation-response}
+\end{align}
+The notation \(B_\varepsilon,D_\varepsilon\) means that
+\(m=m^\varepsilon\); the notation \(B,D\) means that \(m=f\).
+
+\begin{lemma}[Microscopic response identities]\label{resp:identities}
+All the variables in \eqref{resp:scores} are centered, and
+\[
+ \E[P^\varepsilon(P^\varepsilon)^{\mathsf T}]
+      =\theta n_\varepsilon I_d,\qquad
+ \E[(H^\varepsilon)^2]=2d\theta^2n_\varepsilon,\qquad
+ \E[P^\varepsilon H^\varepsilon]=0.
+\]
+For each component \(X^\varepsilon\) in
+\eqref{resp:observations}, evaluated at any of its tests and times,
+\begin{equation}\label{resp:exact-cross}
+ \E[X^\varepsilon P^\varepsilon]=\theta B_\varepsilon,
+ \qquad
+ \E[X^\varepsilon H^\varepsilon]=\theta D_\varepsilon .
+\end{equation}
+The first equality is interpreted as a vector identity, with
+\(B_\varepsilon\) evaluated on the coordinate vectors.
+\end{lemma}
+
+\begin{proof}
+Conditional on \(N\) and all positions, the initial velocities are
+independent \(M_\theta\) variables. Their Gaussian moments give
+the centeredness, variances, and vanishing mixed covariance.
+
+For the response identities, first shift every initial velocity
+by \(u\). The density of the shifted initial law relative to the
+original law is
+\[
+ L_u=\exp\!\left(
+        \frac{u\cdot\sum_i v_i(0)}{\theta}
+                           -\frac{N|u|^2}{2\theta}\right).
+\]
+The exclusion factor and normalization are unchanged. The exact
+mechanical transformation is
+\[
+ x_i^u(t)=x_i(t)+tu,\qquad v_i^u(t)=v_i(t)+u.
+\]
+Differentiating the expectation of an empirical observation under
+this transformation therefore gives its covariance with
+\(\sum_i v_i(0)/\theta\). For a spatial observation the derivative
+is \(t\,m_t^\varepsilon(\nabla_x\psi)\). For the primitive it is
+\(\int_0^t m_s^\varepsilon((s\nabla_x+\nabla_v)\phi)\,ds\).
+The factors \(\sqrt\mu\) in the two centered variables cancel,
+proving the first identity in \eqref{resp:exact-cross}.
+
+Next multiply every initial velocity by \(a>0\).
+The corresponding initial likelihood is
+\[
+ L_a=a^{-dN}
+      \exp\!\left(
+          \frac{1-a^{-2}}{2\theta}\sum_i|v_i(0)|^2\right).
+\]
+Its derivative at \(a=1\) is
+\(\theta^{-1}\sum_i(|v_i(0)|^2-d\theta)\).
+The exact hard-sphere symmetry is
+\[
+ x_i^a(t)=x_i(at),\qquad v_i^a(t)=a v_i(at).
+\]
+It preserves the collision normals and the linear elastic collision
+rule, while multiplying every collision time by \(a^{-1}\).
+For the spatial test, differentiation gives
+\(t\,m_t^\varepsilon(v\cdot\nabla_x\psi)\).
+For the primitive change time before differentiating:
+\[
+ \int_0^t\pi_s^{\varepsilon,a}(\phi)\,ds
+  =a^{-1}\int_0^{at}
+              \pi_\ell^\varepsilon(\phi(x,av))\,d\ell .
+\]
+Its derivative at \(a=1\) is the right side of
+\eqref{resp:dilation-response}, with \(m=m^\varepsilon\).
+This proves the second response identity.
+
+These differentiations require only bounded tests and their
+indicated first derivatives. For the spatial clock derivative,
+\(\sum_i|v_i(s)|\leq
+\sqrt{N\sum_i|v_i(0)|^2}\) uniformly in \(s\), by energy
+conservation. This supplies an integrable majorant for the spatial
+difference quotients. At each fixed deterministic time the initial
+law assigns probability zero to a collision, since the flow
+preserves phase volume and collision configurations have phase
+volume zero. Thus the derivative exists almost surely at that time.
+For the primitive, the endpoint derivative exists for the same
+reason. Compact velocity support bounds \(v\cdot\nabla_v\phi\).
+The likelihood derivatives are integrable by Gaussian moments and
+the count moment bounds proved below. These facts justify passage
+of each derivative through expectation. The positive margin
+\(T_1-T\) accommodates all nearby clock changes.
+\end{proof}
+
+\subsection{The projected Gaussian process}
+
+Let \(s>d/2+1\) and \(r>d+1\), and equip
+\begin{equation}\label{resp:path-space}
+ \mathcal X=
+ C([0,T];H^{-s}_{\mathrm{loc}}(\R^d))
+ \times C([0,T];H^{-r}_{\mathrm{loc}}(\R^{2d}))
+\end{equation}
+with the topology of uniform convergence in each localized Sobolev
+seminorm. The projected observation is
+\begin{equation}\label{resp:projection}
+ Z^\varepsilon=
+       \frac{1}{n_\varepsilon}B_\varepsilon P^\varepsilon
+       +\frac{1}{2d\theta n_\varepsilon}D_\varepsilon H^\varepsilon .
+\end{equation}
+After evaluation at any test and time, this is exactly the
+\(L^2\) orthogonal projection of \(X^\varepsilon\) onto the
+linear span of the \(d+1\) scores in \eqref{resp:scores}.
+
+\begin{theorem}[Inhomogeneous conserved-score projection]
+\label{resp:theorem}
+Under the assumptions above,
+\(Z^\varepsilon\) converges in law in \(\mathcal X\) to
+\begin{equation}\label{resp:limit}
+ Z=BG+\frac{D}{2d\theta}K,
+ \qquad
+ G\sim N(0,\theta I_d),\quad K\sim N(0,2d\theta^2),
+\end{equation}
+where \(G\) and \(K\) are independent.
+For any continuous real linear observations \(\ell,\ell'\)
+of these paths,
+\begin{equation}\label{resp:covariance}
+ \E[\ell(Z)\ell'(Z)]
+   =\theta\sum_{j=1}^d
+           \ell(Be_j)\ell'(Be_j)
+                     +\frac1{2d}\ell(D)\ell'(D).
+\end{equation}
+The corresponding microscopic projected covariances converge to
+\eqref{resp:covariance}. In every fixed finite product of localized
+path norms, the second moments of \(Z^\varepsilon\) are uniformly
+integrable. Consequently its mean and covariance limits may be
+taken after finite lists of path evaluations.
+\end{theorem}
+
+\begin{proof}
+We first record the static estimates needed for the scores.
+At time zero the normalized factorial densities satisfy
+\[
+ 0\leq F_{k,0}^\varepsilon\leq f_0^{\otimes k},
+ \qquad \E(N)_k\leq\mu^k .
+\]
+Indeed, the density at \(k\) prescribed nonoverlapping particles
+is their product density times the grand-canonical probability
+that the remaining centers avoid their exclusion balls. This
+probability is at most one. For \(k=1\), the same insertion formula
+and the union bound give
+\[
+ 1-\mu |B_1^d|\varepsilon^d\|\rho\|_\infty
+            \leq n_\varepsilon\leq1.
+\]
+In particular \(n_\varepsilon\to1\), and every fixed moment of
+\(N/\mu\) is uniformly bounded.
+
+Also \(N/\mu\to1\) in probability. To see this, sample a Poisson
+count of mean \(\mu\) and independent positions of density \(\rho\),
+and condition on the hard-core event. Given a count \(n\leq2\mu\),
+successive insertion gives a probability at least
+\[
+ \prod_{j=0}^{n-1}
+       (1-j|B_1^d|\varepsilon^d\|\rho\|_\infty)
+            \geq\exp(-C\mu^2\varepsilon^d)
+            =\exp(-C\mu\varepsilon)
+\]
+for small \(\varepsilon\). The unconditional hard-core probability
+has the same lower bound up to a fixed factor. A Poisson Chernoff
+bound for a fixed macroscopic count deviation has exponent
+\(-c\mu\); dividing by this lower bound still tends to zero.
+
+Conditional on \(N\), the characteristic function of
+\((P^\varepsilon,H^\varepsilon)\) is the \(N\)-th power of
+\[
+ \E_{M_\theta}\exp\!\left[
+    \frac{i}{\sqrt\mu}
+       \{a\cdot v+b(|v|^2-d\theta)\}\right].
+\]
+For fixed \(a\in\R^d,b\in\R\), its logarithm is
+\[
+ -\frac{\theta|a|^2+2d\theta^2b^2}{2\mu}
+                        +O(\mu^{-3/2}).
+\]
+The count concentration and boundedness of characteristic functions
+therefore give the joint limit \((G,K)\) in
+\eqref{resp:limit}. The Gaussian third and fourth moment formulas,
+conditional on \(N\), also give uniform fourth moments for both
+normalized scores. This proves the static central limit assertion
+and the moment bounds used above.
+
+It remains to pass the deterministic response paths to their limits.
+The exact microscopic second moment is
+\[
+ \sup_t m_t^\varepsilon(|v|^2)=d\theta n_\varepsilon\leq d\theta .
+\]
+Lower semicontinuity in \eqref{resp:DHM} gives the same upper bound
+for \(f_t\). Splitting at \(|v|=R\) yields
+\[
+ \sup_{t\leq T_1}
+ \left\|\int v\,m_t^\varepsilon(dx,dv)
+              -\int v f_t(x,v)\,dv\,dx\right\|_{\mathrm{TV}}
+ \leq R\varepsilon^q+\frac{2d\theta}{R}.
+\]
+Thus the mean currents converge uniformly in total variation.
+This controls \eqref{resp:spatial-responses}, including its dilation
+term. For a fixed spatial localization, the unit ball of \(H^s\)
+has uniformly bounded first derivatives, because \(s>d/2+1\).
+
+The phase-space responses
+\eqref{resp:boost-response}--\eqref{resp:dilation-response}
+use compactly localized tests. On every fixed localization their
+values and first derivatives are bounded by a constant times
+the \(H^r\) norm, since \(r>d+1\). The compact velocity support
+also bounds the factor \(v\). Hence \eqref{resp:DHM} controls
+these responses uniformly in time in their localized negative
+Sobolev norms. We have proved
+\[
+ B_\varepsilon\longrightarrow B,\qquad
+ D_\varepsilon\longrightarrow D
+       \quad\hbox{in }\mathcal X,
+\]
+with convergence of \(B_\varepsilon\) as a linear map on the
+finite-dimensional space \(\R^d\).
+
+For continuity of the limiting responses, the classical solution
+has constant mass one. Pointwise time continuity and equality of
+the masses imply \(L^1\) time continuity by the Scheff\'e lemma.
+Cutting off the velocity and using the uniform second moment
+gives continuity of the spatial current in total variation.
+These statements imply continuity of all displayed response paths.
+At finite \(\varepsilon\), spatial empirical paths are continuous
+in the indicated local negative Sobolev spaces, and the primitives
+are continuous there as time integrals. The exact covariance
+identities express \(B_\varepsilon,D_\varepsilon\) as expectations
+of these continuous paths multiplied by integrable scores.
+The count and energy bounds give an integrable dominating norm.
+Thus the microscopic response paths belong to \(\mathcal X\) as well.
+
+Now apply the finite-dimensional continuous mapping theorem to
+the scores and the convergent deterministic coefficients in
+\eqref{resp:projection}. This proves convergence in \(\mathcal X\).
+Using the exact score covariances gives the finite-\(\varepsilon\)
+projected covariance
+\[
+ \frac{\theta}{n_\varepsilon}\sum_{j=1}^d
+       \ell(B_\varepsilon e_j)\ell'(B_\varepsilon e_j)
+  +\frac1{2d n_\varepsilon}
+       \ell(D_\varepsilon)\ell'(D_\varepsilon).
+\]
+Its limit is \eqref{resp:covariance}. Uniform fourth moments of
+the scores and uniform deterministic bounds for the response
+paths imply uniform fourth moments of each localized projected
+path norm. This proves the stated uniform integrability.
+\end{proof}
+
+The identities also give a cross-time response statement without
+projecting the first argument. Since both scores are conserved,
+\eqref{resp:exact-cross} holds with \(P^\varepsilon,H^\varepsilon\)
+evaluated at any other microscopic time. Their limiting responses
+are therefore valid on the full regular kinetic interval for
+the inhomogeneous profile \(\rho\). For example, the spatial
+momentum response is
+\[
+ \lim_{\varepsilon\to0}
+       \E[Y_t^\varepsilon(\psi)P_j^\varepsilon]
+       =\theta t\int f_t(x,v)\,\partial_{x_j}\psi(x)\,dx\,dv.
+\]
+The exact orthogonality of
+\(X^\varepsilon-Z^\varepsilon\) to all these initial scores
+holds for all observation times.
+
+
+
+\section*{Declarations}
+\subsection*{Data availability}
+No data was used for the research described in the article.
+\subsection*{Competing interests}
+The author declares no competing interests.
+
+\begin{thebibliography}{9}
+\bibitem{BGSSFluct}
+T. Bodineau, I. Gallagher, L. Saint-Raymond, and S. Simonella,
+Statistical dynamics of a hard sphere gas: fluctuating Boltzmann
+equation and large deviations,
+\emph{Ann. of Math.} \textbf{198} (2023),
+\href{https://doi.org/10.4007/annals.2023.198.3.3}{1047--1201}.
+
+\bibitem{BGSSLong}
+T. Bodineau, I. Gallagher, L. Saint-Raymond, and S. Simonella,
+Long-time derivation at equilibrium of the fluctuating Boltzmann equation,
+\emph{Ann. Probab.} \textbf{52} (2024), 217--295.
+\href{https://arxiv.org/abs/2201.04514}{arXiv:2201.04514}.
+
+\bibitem{BGSR}
+T. Bodineau, I. Gallagher, and L. Saint-Raymond,
+The Brownian motion as the limit of a deterministic system of hard-spheres,
+\emph{Invent. Math.} \textbf{203} (2016), 493--553.
+\href{https://arxiv.org/abs/1305.3397}{arXiv:1305.3397}.
+
+\bibitem{BGSRMass}
+T. Bodineau, I. Gallagher, and L. Saint-Raymond,
+Derivation of an Ornstein--Uhlenbeck process for a massive
+particle in a rarified gas of particles,
+\emph{Ann. Henri Poincar\'e} \textbf{19} (2018), 1647--1709.
+\href{https://arxiv.org/abs/1710.01610}{arXiv:1710.01610}.
+
+\bibitem{DHM}
+Y. Deng, Z. Hani, and X. Ma,
+Long time derivation of the Boltzmann equation from hard sphere dynamics,
+\emph{Ann. of Math.}, forthcoming.
+\href{https://arxiv.org/abs/2408.07818v3}{arXiv:2408.07818v3}.
+
+\bibitem{VBLLS}
+H. van Beijeren, O. E. Lanford III, J. L. Lebowitz, and H. Spohn,
+Equilibrium time correlation functions in the low-density limit,
+\emph{J. Statist. Phys.} \textbf{22} (1980), 237--257.
+\end{thebibliography}
+\end{document}
